@@ -1919,6 +1919,7 @@ const quizEnd=(id,mk)=>{if(!id)return mk?` <button class="go" data-go="k${mk}">�
 const goNext=(t,v)=>{const n=nextOf(t,v);return n?` <button class="go" data-go="${t.id}-${n[0]}">Toliau: ${n[1]} →</button>`:quizEnd(t.id)};
 function topic(id,tab){
   const[k,t]=findT(id);if(!t)return home();
+  if(!tabsOf(t).some(([v])=>v===tab))tab='th';
   setC(k);
   app.innerHTML=`<section class="band"><button class="back" data-go="k${k}">← ${LB(k)} klasė</button>
   <h2>${t.n} <span style="font-size:1.2rem">${starRow(stars(id))}</span></h2>
