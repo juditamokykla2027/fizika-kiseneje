@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><title>Fizikos dvikova</title>
+<meta name="claude:search" content="Fizikos treniruočių žaidimas lietuvių kalba. Mokinys pasirenka temas ir režimą (skaičiavimai, formulės, vienetai), teisingais atsakymais įveikia temų meistrus – garsius mokslininkus, kartoja savo klaidas ir už penkių atsakymų seriją leidžiasi Mėnulyje. Švelnios pastelinės spalvos, piešti mokslininkų portretai.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1ecfb;--ink:#1b2233;--mute:#5b6476;--card:#fff;--line:#e0e3ee;--soft:#f5f7fb;--sun:#fff3b0;--mint:#d9f7e3;--k:#cddcfb;--ki:#24489a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.big{font-weight:800;line-height:1.12}h1,h2,p{margin:0}
+button{font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;min-height:46px;padding:6px 14px;cursor:pointer;box-shadow:0 4px 0 rgba(30,40,80,.1);touch-action:manipulation;transition:transform .12s}
+button:hover{border-color:var(--ki)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(30,40,80,.1)}
+button:focus-visible{outline:3px solid #24489a;outline-offset:2px}
+button[aria-pressed=true],button[aria-checked=true]{background:var(--k);color:var(--ki);border-color:var(--ki)}
+.go,.pri{background:var(--k);color:var(--ki);border-color:var(--ki);box-shadow:0 4px 0 color-mix(in srgb,var(--ki) 45%,#fff)}
+.go{font-size:21px;min-height:58px;width:100%;border-radius:999px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.wrap{max-width:1120px;margin:auto;padding:18px 16px 28px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12}.fr i{font-style:normal;padding:0 6px}.fr i+i{border-top:3px solid}
+footer{color:var(--mute);text-align:center;font-size:14px;padding:0 16px 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center}
+.home h1{font-size:clamp(38px,6vw,52px)}.poster p{font-size:17px;margin:8px 0 12px;max-width:34em}
+.gang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gang figure{margin:0;text-align:center;font-size:13px;font-weight:500;line-height:1.15;background:var(--k);color:var(--ki);border-radius:18px;padding:8px 1px}.gang svg{width:100%;display:block;margin-bottom:4px}.gang .no svg{filter:grayscale(.6);opacity:.62}
+.set{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:14px;box-shadow:0 10px 28px rgba(30,40,80,.1)}
+.set h2{font-size:19px;margin-bottom:8px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.four button{padding:4px;font-size:15px}
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.top button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px;font-size:15px}
+.top small{font:500 13px Rubik,sans-serif;white-space:nowrap}
+.small button{font-size:14px;min-height:44px;background:var(--soft)}
+@media(max-width:900px){.home{grid-template-columns:minmax(0,1fr);gap:16px}.home h1{font-size:36px}.poster p{font-size:16px}}
+.gang{gap:6px}@media(max-width:520px){.gang figcaption{display:none}}@media(max-width:420px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.four button,.top button{font-size:14px;padding:4px 7px}}
+.game{max-width:680px}.fld{background:linear-gradient(160deg,color-mix(in srgb,var(--k) 75%,#fff),color-mix(in srgb,var(--k) 25%,#fff));border:2px solid color-mix(in srgb,var(--ki) 30%,transparent);border-radius:24px;padding:12px;margin-top:12px;box-shadow:0 10px 28px rgba(30,40,80,.12)}.pic,.stage{--x:0}.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.hud span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:700;font-size:15px}.hud button{min-height:44px;font-size:15px}
+.stage{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;gap:8px;margin:0;padding:0 8px;border-bottom:3px solid #2b3245}
+.stage svg{width:100%;max-height:150px;display:block}.hp{text-align:center;align-self:center;font-weight:800;line-height:1.2}
+.bar{display:flex;gap:4px;margin-top:6px}.bar i{flex:1;height:14px;border:2px solid var(--ki);border-radius:99px;background:color-mix(in srgb,var(--ki) 50%,#fff)}.bar i.off{background:var(--card)}
+.hit{animation:hit .5s}.jab{animation:jab .4s}@keyframes hit{30%{transform:translateX(14px) rotate(9deg)}60%{transform:translateX(-8px) rotate(-6deg)}}@keyframes jab{40%{transform:translateX(26px) rotate(8deg)}}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:10px;padding:16px;text-align:center}
+.q .big{font-size:clamp(20px,4.6vw,26px);line-height:1.25}.hint{display:inline-block;margin-top:8px;background:#fff7d1;color:#5a4300;border:2px solid #f5d56b;border-radius:12px;padding:4px 14px;font-size:19px;font-weight:800}
+.ans{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0;font:800 30px Rubik,sans-serif}.ans b{background:var(--card);border:2px solid var(--line);border-radius:14px;min-width:170px;min-height:56px;padding:2px 14px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pad button{font-size:24px;min-height:54px}.pad .del{background:#fde2e3;font-size:18px}.pad .ok{background:#d9f7e3;font-size:18px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.opt button{font-size:22px;min-height:84px;overflow-wrap:anywhere}
+.fb{margin-top:14px;border:2px solid var(--line);border-radius:20px;padding:16px;text-align:center;background:var(--card);display:grid;gap:10px;justify-items:center}.fb.good{background:var(--mint);border-color:#16a34a}.fb .big{font-size:28px}.fb s{color:#b3261e}.fb .sol{font-size:21px;font-weight:800}
+.fb .more{background:var(--soft);border-radius:12px;padding:8px 14px;width:100%}
+.res{max-width:680px;text-align:center;display:grid;gap:16px}.res h1{font-size:40px}.res .pic{width:210px;margin:auto}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nums div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;font-size:14px}.nums b{display:block;font:800 32px Rubik,sans-serif}
+.err{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:left}.err p{padding:6px 0}
+.res .row{justify-content:center}
+dialog{border:2px solid var(--line);border-radius:22px;padding:18px;width:min(680px,94vw);max-height:90vh;overflow:auto;color:var(--ink);background:var(--card)}dialog::backdrop{background:#2b324580}
+.tab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.tab h2{font-size:18px}.tab p{padding:3px 0}
+#dip{width:min(560px,94vw)}#dip label{display:block;font-weight:700;margin:12px 0}#dip input{display:block;width:100%;margin-top:6px;min-height:46px;font:500 16px Rubik,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 14px}#dip input:focus{outline:3px solid #24489a}
+#dimg{display:block;width:min(100%,400px);height:auto;aspect-ratio:4/5;margin:0 auto 12px;border-radius:18px;box-shadow:0 8px 24px rgba(30,40,80,.18)}#dip ol{margin:8px 0 14px;padding-left:1.3em}#dst{min-height:1.5em;font-weight:700;color:#0f6b34}.send{background:#fff7d1;border:2px solid #f5d56b;border-radius:20px;padding:16px;display:grid;gap:10px;justify-items:center}
+.pickg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.pickg button{display:grid;gap:8px;justify-items:center;align-content:start;padding:12px;font-size:17px;background:var(--k);color:var(--ki);border-radius:20px}.pickg svg{width:100%;max-height:150px;border-radius:14px}
+#run{width:min(780px,96vw);padding:14px}#rc{width:100%;display:block;border-radius:18px;margin:10px 0;touch-action:none;cursor:pointer}@media(max-width:520px){#rc{aspect-ratio:460/400}}
+#moon{width:100%;height:auto;display:block;border-radius:18px;margin:10px 0;touch-action:none}
+</style>
+<main id="app"></main>
+<footer>Fizikos mokytoja – Judita Baronienė<br>Pažanga išsaugoma tik šiame įrenginyje.</footer>
+<dialog id="dlg" aria-label="Formulynas"></dialog>
+<dialog id="rst" aria-label="Pradėti iš naujo"><h2>Pradėti iš naujo?</h2><p style="margin:10px 0 16px">Bus ištrinti įveikti meistrai, dovanos ir visa pažanga šiame įrenginyje. Atkurti jų nebus galima.</p><div class="row"><button id="rno" class="pri">Ne, palikti</button><button id="ryes" style="background:#fde2e3">Taip, ištrinti</button></div></dialog>
+<dialog id="bmenu" aria-label="Premija"><h2>Penki iš eilės! Rinkis premiją</h2><div class="pickg" id="pg"></div><button id="mx" style="width:100%">Praleisti</button></dialog>
+<dialog id="run" aria-label="Dovanų bėgimas"><h2>Dovanų bėgimas</h2><p id="rt" role="status"></p><canvas id="rc"></canvas><div class="row"><button id="rgo" class="pri" style="flex:1">Pirmyn!</button><button id="rx">Praleisti</button></div></dialog>
+<dialog id="bon" aria-label="Premija"><h2>Premija: nusileisk Mėnulyje</h2><p id="bt"></p><canvas id="moon" width="640" height="400"></canvas><div class="row"><button id="thr" class="pri" style="flex:1">Laikyk ir stabdyk</button><button id="bx">Grįžti į dvikovą</button></div></dialog>
+<dialog id="dip" aria-label="Diplomas mokytojai"><h2>Diplomas mokytojai</h2><label>Tavo vardas ir klasė (matysis tik diplome)<input id="who" maxlength="40" autocomplete="off" placeholder="Pvz., Ieva, 8a"></label><img id="dimg" alt="Diplomas su įveiktais meistrais ir rezultatu"><b>Kaip nusiųsti?</b><ol><li>Telefone palaikyk pirštą ant diplomo ir pasirink „Bendrinti“ arba „Įrašyti“.</li><li>Kompiuteryje spausk „Kopijuoti nuotrauką“ ir įklijuok ją į žinutę mokytojai.</li><li>Nepavyksta? Padaryk ekrano nuotrauką.</li></ol><div class="row"><button class="pri" id="cpi">Kopijuoti nuotrauką</button><button id="cpt">Kopijuoti tekstą</button><button id="dx">Uždaryti</button></div><p id="dst" role="status"></p></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=n=>String(n).replace('.',',').replace(/^\d{5,}/,x=>x.replace(/\B(?=(\d{3})+$)/g,'\u00a0'));
+const X=e=>{const p=e.split('/');return p.length==2&&!/[(]|^[A-Za-z]{2,}/.test(e)?`<span class="fr"><i>${p[0]}</i><i>${p[1]}</i></span>`:e};
+/* Formulė: [klausimas, simbolis, išraiška, klaidingos išraiškos, uždavinio generatorius → [sąlyga, atsakymas, vienetas, įstatymas]] */
+const T=[
+{n:'Judėjimas',b:'Galilėjus',f:[
+ ['Kaip apskaičiuoti greitį?','v','s/t',['s · t','t/s','s + t'],()=>{const t=r(2,10),v=r(3,12);return[`Dviratininkas per ${t} s nuvažiavo ${v*t} m. Koks jo greitis?`,v,'m/s',`${v*t}/${t}`]}],
+ ['Kaip apskaičiuoti kelią?','s','v · t',['v/t','t/v','v + t'],()=>{const t=r(2,10),v=5*r(2,6);return[`Automobilis važiuoja ${v} m/s greičiu. Kokį kelią jis nuvažiuos per ${t} s?`,v*t,'m',`${v} · ${t}`]}],
+ ['Kaip apskaičiuoti laiką?','t','s/v',['v/s','s · v','s − v'],()=>{const v=r(3,6),t=5*r(2,9);return[`Bėgikas bėga ${v} m/s greičiu. Per kiek laiko jis nubėgs ${v*t} m?`,t,'s',`${v*t}/${v}`]}]],
+ u:[['Koks greičio SI vienetas?','m/s',['m · s','s/m','m/s²']],()=>{const n=r(2,9);return[`${n} km = ? m`,n*1000,'m',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} min = ? s`,n*60,'s',`${n} · 60`]},()=>{const n=r(1,6);return[`${n*18} km/h = ? m/s`,n*5,'m/s',`${n*18} : 3,6`]}]},
+{n:'Tankis',b:'Archimedas',f:[
+ ['Kaip apskaičiuoti tankį?','ρ','m/V',['V/m','m · V','m − V'],()=>{const V=r(2,6),q=pick([700,800,900,1000,2700]);return[`Kūno masė ${N(q*V)} kg, tūris ${V} m³. Koks kūno tankis?`,q,'kg/m³',`${N(q*V)}/${V}`]}],
+ ['Kaip apskaičiuoti masę, kai žinomas tankis ir tūris?','m','ρ · V',['ρ/V','V/ρ','ρ + V'],()=>{const V=r(2,6),q=pick([700,800,900,1000,2700]);return[`Medžiagos tankis ${N(q)} kg/m³. Kokia yra ${V} m³ šios medžiagos masė?`,q*V,'kg',`${N(q)} · ${V}`]}],
+ ['Kaip apskaičiuoti tūrį, kai žinoma masė ir tankis?','V','m/ρ',['ρ/m','m · ρ','m − ρ'],()=>{const V=r(2,9),q=pick([700,800,900,1000]);return[`Skysčio masė ${N(q*V)} kg, tankis ${N(q)} kg/m³. Koks skysčio tūris?`,V,'m³',`${N(q*V)}/${N(q)}`]}]],
+ u:[['Koks tankio SI vienetas?','kg/m³',['kg · m³','m³/kg','kg/m²']],()=>{const n=r(2,9);return[`${n} g/cm³ = ? kg/m³`,n*1000,'kg/m³',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} t = ? kg`,n*1000,'kg',`${n} · 1000`]},()=>{const n=r(2,9);return[`${N(n*1000)} l = ? m³`,n,'m³',`${N(n*1000)} : 1000`]}]},
+{n:'Jėgos',b:'Niutonas',f:[
+ ['Kaip apskaičiuoti sunkio jėgą?','F','m · g',['m/g','g/m','m + g'],()=>{const m=r(2,30);return[`Kokio didumo sunkio jėga veikia ${m} kg masės kūną? (g = 10 m/s²)`,m*10,'N',`${m} · 10`]}],
+ ['Kaip apskaičiuoti kūną veikiančių jėgų atstojamąją?','F','m · a',['m/a','a/m','m · v'],()=>{const m=r(2,12),a=r(2,6);return[`${m} kg masės vežimėlis juda ${a} m/s² pagreičiu. Kokia jėgų atstojamoji jį veikia?`,m*a,'N',`${m} · ${a}`]}],
+ ['Kaip apskaičiuoti pagreitį pagal antrąjį Niutono dėsnį?','a','F/m',['m/F','F · m','F − m'],()=>{const m=r(2,12),a=r(2,6);return[`${m} kg masės kūną veikia ${m*a} N atstojamoji jėga. Koks kūno pagreitis?`,a,'m/s²',`${m*a}/${m}`]}],
+ ['Kaip apskaičiuoti spyruoklės tamprumo jėgos didumą?','F','k · Δl',['k/Δl','Δl/k','k + Δl'],()=>{const k=10*r(4,20),d=r(1,5);return[`Spyruoklės standumas ${k} N/m, pailgėjimas 0,${d} m. Kokio didumo tamprumo jėga?`,k*d/10,'N',`${k} · 0,${d}`]}]],
+ u:[['Koks jėgos vienetas?','N (niutonas)',['J (džaulis)','Pa (paskalis)','W (vatas)']],['Koks pagreičio SI vienetas?','m/s²',['m/s','m²/s','N · m']],['Kuo matuojama jėga?','dinamometru',['manometru','ampermetru','barometru']],()=>{const n=r(2,9);return[`${n} kN = ? N`,n*1000,'N',`${n} · 1000`]}]},
+{n:'Slėgis',b:'Paskalis',f:[
+ ['Kaip apskaičiuoti kietojo kūno slėgį?','p','F/S',['F · S','S/F','F + S'],()=>{const S=r(2,8),p=10*r(3,20);return[`${N(p*S)} N jėga statmenai veikia ${S} m² plotą. Koks slėgis?`,p,'Pa',`${N(p*S)}/${S}`]}],
+ ['Kaip apskaičiuoti slėgio jėgą?','F','p · S',['p/S','S/p','p − S'],()=>{const S=r(2,8),p=100*r(2,9);return[`${S} m² ploto paviršių veikia ${p} Pa slėgis. Kokia slėgio jėga?`,p*S,'N',`${p} · ${S}`]}],
+ ['Kaip apskaičiuoti skysčio slėgį?','p','ρ · g · h',['ρ · g/h','m · g · h','ρ · V'],()=>{const h=r(2,9);return[`Koks vandens slėgis ${h} m gylyje? (ρ = 1000 kg/m³, g = 10 m/s²)`,h*10000,'Pa',`1000 · 10 · ${h}`]}]],
+ u:[['Koks slėgio vienetas?','Pa (paskalis)',['N (niutonas)','J (džaulis)','V (voltas)']],['Kam lygus vienas paskalis?','1 N/m²',['1 N · m','1 kg/m³','1 J/s']],()=>{const n=r(2,9);return[`${n} kPa = ? Pa`,n*1000,'Pa',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} m² = ? cm²`,n*10000,'cm²',`${n} · 10\u00a0000`]}]},
+{n:'Darbas ir galia',b:'Vatas',f:[
+ ['Kaip apskaičiuoti mechaninį darbą, kai jėga veikia judėjimo kryptimi?','A','F · s',['F/s','s/F','F · t'],()=>{const F=10*r(2,9),s=r(2,9);return[`Dėžę veikia ${F} N jėga ir ji pajuda ${s} m jėgos kryptimi. Kokį darbą atliko jėga?`,F*s,'J',`${F} · ${s}`]}],
+ ['Kaip apskaičiuoti galią?','P','A/t',['A · t','t/A','F · t'],()=>{const P=10*r(2,20),t=r(2,9);return[`Variklis per ${t} s atliko ${N(P*t)} J darbą. Kokia jo galia?`,P,'W',`${N(P*t)}/${t}`]}],
+ ['Kaip apskaičiuoti darbą, kai žinoma galia ir laikas?','A','P · t',['P/t','t/P','P + t'],()=>{const P=100*r(2,9),t=r(2,9);return[`${P} W galios keltuvas veikė ${t} s. Kokį darbą jis atliko?`,P*t,'J',`${P} · ${t}`]}]],
+ u:[['Koks darbo vienetas?','J (džaulis)',['W (vatas)','N (niutonas)','Pa (paskalis)']],['Koks galios vienetas?','W (vatas)',['J (džaulis)','N (niutonas)','Hz (hercas)']],()=>{const n=r(2,9);return[`${n} kJ = ? J`,n*1000,'J',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} kW = ? W`,n*1000,'W',`${n} · 1000`]}]},
+{n:'Energija',b:'Džaulis',f:[
+ ['Kaip apskaičiuoti kinetinę energiją?','Eₖ','m · v²/2',['m · v/2','m · g · h','m · v²'],()=>{const m=2*r(1,5),v=r(2,8);return[`${m} kg masės kūnas juda ${v} m/s greičiu. Kokia jo kinetinė energija?`,m*v*v/2,'J',`${m} · ${v}²/2`]}],
+ ['Kaip apskaičiuoti į aukštį h pakelto kūno potencinę energiją?','Eₚ','m · g · h',['m · g/h','m · v²/2','m · h'],()=>{const m=r(2,9),h=r(2,9);return[`${m} kg masės kūnas pakeltas į ${h} m aukštį. Kokia jo potencinė energija? (g = 10 m/s²)`,m*h*10,'J',`${m} · 10 · ${h}`]}],
+ ['Kaip apskaičiuoti pilnutinę mechaninę energiją?','E','Eₖ + Eₚ',['Eₖ − Eₚ','Eₖ · Eₚ','Eₚ − Eₖ'],()=>{const a=10*r(2,20),b=10*r(2,20);return[`Paukščio kinetinė energija ${a} J, potencinė – ${b} J. Kokia jo pilnutinė mechaninė energija?`,a+b,'J',`${a} + ${b}`]}]],
+ u:[['Koks energijos vienetas?','J (džaulis)',['W (vatas)','N (niutonas)','A (amperas)']],['Kaip vadinama energija, kurią kūnas turi dėl judėjimo?','kinetinė',['potencinė','cheminė','branduolinė']],()=>{const n=r(2,9);return[`${n} MJ = ? kJ`,n*1000,'kJ',`${n} · 1000`]},()=>{const n=r(2,9);return[`${N(n*1000)} J = ? kJ`,n,'kJ',`${N(n*1000)} : 1000`]}]},
+{n:'Šiluma',b:'Celsijus',f:[
+ ['Kaip apskaičiuoti, kiek šilumos reikia kūnui sušildyti?','Q','c · m · Δt',['c · m/Δt','λ · m','L · m'],()=>{const [n,c]=pick([['vandens',4200],['aliuminio',900],['plieno',500]]),m=r(1,5),d=pick([2,5,10]);return[`Kiek šilumos gauna ${m} kg ${n}, kai temperatūra pakyla ${d} °C? (c = ${N(c)} J/(kg · °C))`,c*m*d,'J',`${N(c)} · ${m} · ${d}`]}],
+ ['Kaip apskaičiuoti, kiek šilumos reikia kūnui išlydyti, kai jis jau įšilęs iki lydymosi temperatūros?','Q','λ · m',['L · m','c · m · Δt','λ/m'],()=>{const m=r(2,9);return[`Kiek šilumos reikia ${m} kg ledo išlydyti 0 °C temperatūroje? (λ = 330 kJ/kg)`,330*m,'kJ',`330 · ${m}`]}],
+ ['Kaip apskaičiuoti, kiek šilumos reikia skysčiui išgarinti, kai jis jau įšilęs iki virimo temperatūros?','Q','L · m',['λ · m','c · m · Δt','L/m'],()=>{const m=r(2,6);return[`Kiek šilumos reikia ${m} kg vandens išgarinti 100 °C temperatūroje? (L = 2300 kJ/kg)`,2300*m,'kJ',`2300 · ${m}`]}],
+ ['Kaip apskaičiuoti, kiek šilumos išsiskiria sudegus kurui?','Q','q · m',['q/m','c · m · Δt','m/q'],()=>{const m=r(2,9);return[`Kiek šilumos išsiskiria sudegus ${m} kg sausų malkų? (q = 10 MJ/kg)`,10*m,'MJ',`10 · ${m}`]}]],
+ u:[['Koks savitosios šilumos c vienetas?','J/(kg · °C)',['J/kg','J · kg','W/kg']],['Koks savitosios lydymosi šilumos λ vienetas?','J/kg',['J/(kg · °C)','J · kg','kg/J']],['Kaip vadinamas skysčio virtimas kietuoju kūnu?','kristalizacija',['lydymasis','garavimas','kondensacija']],()=>{const n=r(2,9);return[`${n} MJ = ? kJ`,n*1000,'kJ',`${n} · 1000`]}]},
+{n:'Omo dėsnis',b:'Omas',f:[
+ ['Kaip apskaičiuoti srovės stiprį?','I','U/R',['R/U','U · R','U − R'],()=>{const I=r(2,9),R=r(2,12);return[`Laidininko varža ${R} Ω, įtampa ${I*R} V. Koks srovės stipris?`,I,'A',`${I*R}/${R}`]}],
+ ['Kaip apskaičiuoti įtampą?','U','I · R',['I/R','R/I','I + R'],()=>{const I=r(2,9),R=r(3,20);return[`${R} Ω varžos laidininku teka ${I} A srovė. Kokia įtampa tarp jo galų?`,I*R,'V',`${I} · ${R}`]}],
+ ['Kaip apskaičiuoti varžą?','R','U/I',['I/U','U · I','U − I'],()=>{const I=r(2,6),R=r(3,20);return[`Įtampa ${I*R} V, srovės stipris ${I} A. Kokia laidininko varža?`,R,'Ω',`${I*R}/${I}`]}]],
+ u:[['Koks varžos vienetas?','Ω (omas)',['A (amperas)','V (voltas)','W (vatas)']],['Koks srovės stiprio vienetas?','A (amperas)',['V (voltas)','Ω (omas)','J (džaulis)']],['Kuo matuojama įtampa?','voltmetru',['ampermetru','dinamometru','termometru']],()=>{const n=r(2,9);return[`${n} kΩ = ? Ω`,n*1000,'Ω',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} A = ? mA`,n*1000,'mA',`${n} · 1000`]}]},
+{n:'Elektros galia',b:'Edisonas',f:[
+ ['Kaip apskaičiuoti elektros srovės galią?','P','U · I',['U/I','I/U','U + I'],()=>{const U=pick([12,24,100,220,230]),I=r(2,5);return[`Prietaiso įtampa ${U} V, srovės stipris ${I} A. Kokia jo galia?`,U*I,'W',`${U} · ${I}`]}],
+ ['Kaip apskaičiuoti elektros srovės darbą?','A','U · I · t',['U · I/t','U · t/I','I · t'],()=>{const U=pick([5,10,12,20]),I=r(2,5),t=10*r(1,5);return[`Įtampa ${U} V, srovės stipris ${I} A. Kokį darbą srovė atlieka per ${t} s?`,U*I*t,'J',`${U} · ${I} · ${t}`]}],
+ ['Kaip apskaičiuoti srovės stiprį, kai žinoma galia ir įtampa?','I','P/U',['U/P','P · U','P − U'],()=>{const U=pick([10,12,20,100]),I=r(2,9);return[`${U*I} W galios prietaisas prijungtas prie ${U} V įtampos. Koks srovės stipris?`,I,'A',`${U*I}/${U}`]}],
+ ['Kaip apskaičiuoti dviejų nuosekliai sujungtų laidininkų varžą?','R','R₁ + R₂',['R₁ − R₂','R₁ · R₂','R₁/R₂'],()=>{const a=r(3,40),b=r(3,40);return[`Nuosekliai sujungti ${a} Ω ir ${b} Ω rezistoriai. Kokia jų bendra varža?`,a+b,'Ω',`${a} + ${b}`]}]],
+ u:[['Kuriuo vienetu matuojama elektros energija?','kWh',['kW','kV','kΩ']],['Koks elektros galios vienetas?','W (vatas)',['V (voltas)','A (amperas)','Ω (omas)']],()=>{const n=r(2,9);return[`${n} kW = ? W`,n*1000,'W',`${n} · 1000`]},()=>{const n=r(2,5);return[`${n} h = ? s`,n*3600,'s',`${n} · 3600`]}]},
+{n:'Bangos',b:'Hercas',f:[
+ ['Kaip apskaičiuoti bangos greitį?','v','λ · f',['λ/f','f/λ','λ + f'],()=>{const l=r(2,9),f=r(2,12);return[`Bangos ilgis ${l} m, dažnis ${f} Hz. Koks bangos greitis?`,l*f,'m/s',`${l} · ${f}`]}],
+ ['Kaip apskaičiuoti bangos ilgį?','λ','v/f',['f/v','v · f','v − f'],()=>{const l=r(2,9),f=10*r(2,9);return[`Banga sklinda ${l*f} m/s greičiu, dažnis ${f} Hz. Koks bangos ilgis?`,l,'m',`${l*f}/${f}`]}],
+ ['Kaip apskaičiuoti dažnį, kai žinomas periodas?','f','1/T',['T + 1','2 · T','1 − T'],()=>{const [t,a]=pick([['0,5',2],['0,25',4],['0,2',5],['0,1',10],['0,05',20],['0,02',50],['0,01',100]]);return[`Virpesių periodas ${t} s. Koks virpesių dažnis?`,a,'Hz',`1/${t}`]}],
+ ['Kaip apskaičiuoti periodą, kai žinomas dažnis?','T','1/f',['f + 1','2 · f','1 − f'],()=>{const [t,a]=pick([['0,5',2],['0,25',4],['0,2',5],['0,1',10],['0,05',20]]);return[`Virpesių dažnis ${t} Hz. Koks virpesių periodas?`,a,'s',`1/${t}`]}]],
+ u:[['Koks dažnio vienetas?','Hz (hercas)',['s (sekundė)','m (metras)','W (vatas)']],['Koks periodo vienetas?','s (sekundė)',['Hz (hercas)','m/s','m (metras)']],()=>{const n=r(2,9);return[`${n} kHz = ? Hz`,n*1000,'Hz',`${n} · 1000`]},()=>{const n=r(2,9);return[`${n} MHz = ? kHz`,n*1000,'kHz',`${n} · 1000`]}]}
+];
+/* Piešiniai */
+const C=[['#cddcfb','#24489a'],['#bfe9e3','#0b5f58'],['#e2d6f7','#5b3aa0'],['#f9cfe0','#a12a5e'],['#ffe0c9','#a3461a'],['#d3efcf','#2c6b2f'],['#ffd9d2','#a8372a'],['#fbe6bf','#7a5200'],['#fff3b0','#6b5200'],['#cfe8fb','#1b5a85']];
+const col=i=>`--k:${C[i][0]};--ki:${C[i][1]}`;
+const I='#2b3245',O=`stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const G=(i,a,b,c,v)=>`<linearGradient id="${i}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${G('gR','#fbc4cb','#f29aa6','#e27c8c',1)}${G('gM','#eef1f6','#c9cfdb','#a3acbe')}${G('gB','#dfe9ff','#aec6f8','#86a6ea',1)}${G('gW','#d9f0ff','#b4dcfa','#8cc3ef',1)}${G('gP','#efe6fd','#cdb9f3','#ad93e4',1)}${G('gO','#ffe3c6','#ffc999','#f5aa6d',1)}${G('gN','#fbeccb','#f3d6a0','#e2b973',1)}${G('gG','#dff5da','#aee0a8','#84c77e',1)}<radialGradient id="gF" cx=".5" cy=".75" r=".7"><stop stop-color="#fff6b8"/><stop offset=".5" stop-color="#ffcb85"/><stop offset="1" stop-color="#ff9a7d"/></radialGradient><radialGradient id="gL" cx=".4" cy=".35" r=".75"><stop stop-color="#fffef0"/><stop offset=".6" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffd76b"/></radialGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#1b2233" flood-opacity=".2"/></filter></defs></svg>`);
+const FA=['Galilėjus tyrė, kaip kūnai rieda nuožulnia plokštuma ir krinta.','Archimedas atrado dėsnį, kuris paaiškina, kodėl kūnai plūduriuoja.','Niutonas suformulavo tris judėjimo dėsnius.','Paskalis tyrė skysčių slėgį. Jo vardu pavadintas slėgio vienetas.','Vatas patobulino garo mašiną. Jo vardu pavadintas galios vienetas.','Džaulis bandymais įrodė, kad mechaninis darbas gali virsti šiluma.','Celsijus 1742 m. pasiūlė šimto laipsnių temperatūros skalę.','Omas nustatė, kaip srovės stipris priklauso nuo įtampos ir varžos.','Edisonas sukūrė ilgai šviečiančią kaitinamąją lemputę.','Hercas pirmasis bandymais įrodė, kad elektromagnetinės bangos egzistuoja.'];
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${G('gS','#fde6d3','#f9d8bf','#f0c3a4',1)}${G('gHw','#ffffff','#eef1f6','#cdd4e2',1)}${G('gHb','#b98d6b','#9a6f50','#7d573d',1)}${G('gHd','#7d86a0','#5d667f','#474f67',1)}</defs></svg>`);
+const hi=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+const coat=(g,x='')=>`<path d="M22 176q2-46 48-54h60q46 8 48 54z" fill="url(#${g})" ${O}/>${x}`;
+const neck=`<path d="M84 108h32v18q-16 14-32 0z" fill="#f0c3a4" ${O}/>`;
+const head=`<ellipse cx="61" cy="82" rx="7" ry="10" fill="url(#gS)" ${O}/><ellipse cx="139" cy="82" rx="7" ry="10" fill="url(#gS)" ${O}/><path d="M62 70q0-42 38-42t38 42q0 52-38 52T62 70z" fill="url(#gS)" ${O}/>`;
+const nose=`<path d="M100 77q5 6-1 7" fill="none" stroke="#c98d6a" stroke-width="3" stroke-linecap="round"/>`;
+const cravat=`<path d="M84 124q16 12 32 0l5 14-13 5 6 22-14 7-14-7 6-22-13-5z" fill="#fff" ${O}/>`;
+const lapel=(c='#fff')=>`<path d="M84 122l16 24 16-24 8 6-24 46-24-46z" fill="${c}" ${O}/>`;
+const mou=(g,y=86)=>`<path d="M100 ${y}q-9-6-20 5 10 4 20-1 10 5 20 1-11-11-20-5z" fill="url(#${g})" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`;
+/* [už galvos, drabužis, barzda po veidu, plaukai ir ūsai virš veido, daiktas] */
+const B=[
+ ['',coat('gB',`<path d="M70 122q30 26 60 0l8 12q-38 32-76 0z" fill="#fff" ${O}/>`),`<path d="M63 82q4 14 14 13 12-8 23-6 11-2 23 6 10 1 14-13 5 48-37 66-42-18-37-66z" fill="url(#gHb)" ${O}/>`,`<path d="M60 74q-6-44 40-50 46 6 40 50-5-22-14-28-26-8-52 0-9 6-14 28z" fill="url(#gHb)" ${O}/>${mou('gHb',83)}`,`<g transform="rotate(-28 146 140)"><path d="M112 130h34v22h-34z" fill="url(#gN)" ${O}/><path d="M146 126h34v30h-34z" fill="url(#gO)" ${O}/><path d="M100 134h12v14h-12z" fill="url(#gM)" ${O}/></g>`],
+ ['',coat('gHw',`<path d="M54 126q36 20 74 48M76 121q30 14 72 30M38 138q24 14 46 37" fill="none" stroke="#8fcfc6" stroke-width="4" stroke-linecap="round"/>`),`<path d="M62 80q4 16 15 15 12-8 23-6 11-2 23 6 11 1 15-15 8 40-14 58-12 12-24 18-12-6-24-18-22-18-14-58z" fill="url(#gHw)" ${O}/><path d="M84 112q2 14 8 22M116 112q-2 14-8 22" fill="none" stroke="#aeb7c9" stroke-width="3" stroke-linecap="round"/>`,`<path d="M58 78q-8-20 6-36 4 12 2 36zM142 78q8-20-6-36-4 12-2 36z" fill="url(#gHw)" ${O}/>${mou('gHw',83)}<path d="M62 46q38-22 76 0" fill="none" stroke="#5fa35a" stroke-width="4"/>${[[66,43,-50],[80,36,-25],[94,33,-8],[107,33,8],[121,36,25],[135,43,50]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y-3}" rx="5" ry="9" fill="url(#gG)" stroke="${I}" stroke-width="2" transform="rotate(${a} ${x} ${y})"/>`).join('')}`,`<path d="M126 164l-6-36 16 12 12-20 12 20 16-12-6 36z" fill="url(#gL)" ${O}/><circle cx="148" cy="152" r="4" fill="#f29aa6" stroke="${I}" stroke-width="2"/>`],
+ [`<path d="M100 18c-46 0-58 34-56 62-10 14-8 28-2 36-8 14 0 32 22 32h72c22 0 30-18 22-32 6-8 8-22-2-36 2-28-10-62-56-62z" fill="url(#gHb)" ${O}/>`,coat('gP',cravat),'',`<path d="M100 24c-34 0-52 22-50 50-8 10-6 22 2 28 8-4 12-10 11-18 12-8 28-24 37-46 9 22 25 38 37 46-1 8 3 14 11 18 8-6 10-18 2-28 2-28-16-50-50-50z" fill="url(#gHb)" ${O}/>${hi('M62 54q6-13 18-18')}`,`<path d="M152 128c-10-8-28-2-26 18 2 18 16 26 26 20 10 6 24-2 26-20 2-20-16-26-26-18z" fill="url(#gR)" ${O}/><path d="M152 128q0-10 6-15" fill="none" ${O}/><path d="M156 118q10-10 18-4-6 10-18 4z" fill="url(#gG)" ${O}/>${hi('M135 140q2-6 7-7')}`],
+ [`<path d="M100 20c-40 0-50 28-48 58 0 26-8 40-8 58q14 12 36 8h40q22 4 36-8c0-18-8-32-8-58 2-30-8-58-48-58z" fill="url(#gHd)" ${O}/>`,coat('gHd',`<path d="M64 124l36-8 36 8 6 26-42-12-42 12z" fill="#fff" ${O}/>`),'',`<path d="M100 26c-30-4-46 20-42 52 12-6 22-24 42-46 20 22 30 40 42 46 4-32-12-56-42-52z" fill="url(#gHd)" ${O}/>${mou('gHd',84)}`,`<circle cx="150" cy="146" r="25" fill="url(#gM)" ${O}/><circle cx="150" cy="146" r="18" fill="#fff" ${O}/><path d="M137 146a13 13 0 0 1 26 0" fill="none" stroke="#f29aa6" stroke-width="5"/><path d="M150 149l8-10" stroke="#d64545" stroke-width="3.5" stroke-linecap="round"/><circle cx="150" cy="149" r="3" fill="${I}"/>`],
+ ['',coat('gO',cravat),'',`<path d="M60 82q-14-6-9-20 0-34 49-38 49 4 49 38 5 14-9 20-2-20-12-32-28 6-56 0-10 12-12 32z" fill="url(#gHw)" ${O}/>${hi('M66 50q8-12 20-15')}`,`<g transform="translate(150 146) scale(.38) translate(-100 -92)"><path d="${Array.from({length:10},(_,i)=>[[-9,60],[-6,74],[6,74],[9,60]].map(([a,r],j)=>{const t=(i*36+a-90)*Math.PI/180;return(i||j?'L':'M')+(100+r*Math.cos(t)).toFixed(1)+' '+(92+r*Math.sin(t)).toFixed(1)}).join('')).join('')}z" fill="url(#gM)" stroke="${I}" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="92" r="24" fill="#fff4e8" stroke="${I}" stroke-width="8"/></g>`],
+ ['',coat('gG',lapel()+`<path d="M100 140l-16-8v16zM100 140l16-8v16z" fill="url(#gP)" ${O}/>`),`<path d="M61 78q4 18 16 17 12-8 23-6 11-2 23 6 12 1 16-17 12 44-10 62-14 8-29 8t-29-8q-22-18-10-62z" fill="url(#gHb)" ${O}/>`,`<path d="M60 76q-6-46 34-50 44-4 46 50-8-10-10-24-30 2-46-10-12 12-24 34z" fill="url(#gHb)" ${O}/>${mou('gHb',83)}`,`<path d="M150 108v22" ${O}/><path d="M138 130h24l8 36h-40z" fill="url(#gM)" ${O}/><path d="M136 108h28" ${O}/>${hi('M143 138l-4 18')}`],
+ [`<path d="M130 116q16 8 12 34" fill="none" stroke="${I}" stroke-width="12" stroke-linecap="round"/><path d="M130 116q16 8 12 34" fill="none" stroke="#e6eaf2" stroke-width="7" stroke-linecap="round"/>`,coat('gR',cravat),'',`<path d="M62 62q-6-38 38-40 44 2 38 40-10-16-38-16t-38 16z" fill="url(#gHw)" ${O}/>${[62,76,90].map(y=>`<rect x="44" y="${y-6}" width="22" height="14" rx="7" fill="url(#gHw)" ${O}/><rect x="134" y="${y-6}" width="22" height="14" rx="7" fill="url(#gHw)" ${O}/>`).join('')}${hi('M74 42q10-9 22-10')}`,`<path d="M148 104q9 0 9 9v32a15 15 0 1 1-18 0v-32q0-9 9-9z" fill="#fff" ${O}/><path d="M148 122v34" stroke="#e05a5a" stroke-width="6" stroke-linecap="round"/><circle cx="148" cy="157" r="9" fill="#e05a5a"/><path d="M157 116h8M157 126h8M157 136h8" ${O}/>`],
+ ['',coat('gN',lapel()+`<path d="M86 124q14 10 28 0l4 12q-18 10-36 0z" fill="url(#gHd)" ${O}/>`),`<path d="M61 70l8-2q2 22 8 34-14-4-16-32zM139 70l-8-2q-2 22-8 34 14-4 16-32z" fill="url(#gHb)" ${O}/>`,`<path d="M60 74q-10-24 6-38 8-14 24-12 14-8 28 2 18 4 20 20 10 12 2 28-6-16-14-22-10 6-20-2-14 8-28 0-12 6-18 24z" fill="url(#gHb)" ${O}/>`,`<path d="M108 148h78" stroke="${I}" stroke-width="7" stroke-linecap="round"/><path d="M108 148h78" stroke="#c9cfdb" stroke-width="2.5" stroke-linecap="round"/><rect x="122" y="134" width="50" height="28" rx="9" fill="url(#gB)" ${O}/><path d="M134 135v26" stroke="#d64545" stroke-width="5"/><path d="M146 135v26" stroke="#ffd76b" stroke-width="5"/><path d="M160 135v26" stroke="#8a5cd6" stroke-width="5"/>`],
+ ['',coat('gHd',lapel()+`<path d="M100 134l-18-9v18zM100 134l18-9v18z" fill="url(#gL)" ${O}/>`),'',`<path d="M60 76q-8-46 36-52 46-2 44 52-6-6-10-20-28 0-44-14-8 18-26 34z" fill="url(#gHw)" ${O}/>${hi('M104 34q18 2 24 16')}`,`<path d="M150 100a23 23 0 0 1 14 41q-4 4-4 9h-20q0-5-4-9a23 23 0 0 1 14-41z" fill="url(#gL)" ${O}/><path d="M141 150h18v13q0 4-5 4h-8q-5 0-5-4z" fill="url(#gM)" ${O}/><path d="M144 136l3-12 3 6 3-6 3 12" fill="none" stroke="#d99a2b" stroke-width="2.5"/><path d="M150 84v7M122 96l5 5M178 96l-5 5" stroke="#d99a2b" stroke-width="4" stroke-linecap="round"/>`],
+ ['',coat('gW',lapel()+`<path d="M94 128h12l4 32-10 10-10-10z" fill="url(#gB)" ${O}/>`),`<path d="M62 78q4 18 15 17 12-8 23-6 11-2 23 6 11 1 15-17 2 34-16 44-10 8-22 8t-22-8q-18-10-16-44z" fill="url(#gHd)" ${O}/>`,`<path d="M61 72q-4-44 39-46 43 2 39 46-6-12-10-22-34 6-46-8-12 10-22 30z" fill="url(#gHd)" ${O}/>${mou('gHd',83)}`,`<path d="M150 170v-34" ${O}/><circle cx="150" cy="130" r="8" fill="url(#gO)" ${O}/><path d="M138 118q-8 12 0 24M128 111q-13 19 0 38M162 118q8 12 0 24M172 111q13 19 0 38" fill="none" stroke="#5b86e5" stroke-width="4" stroke-linecap="round"/><path d="M136 170h28" ${O}/>`]
+];
+const face=(x,y,m,k=1)=>{const e=m=='ko'?`<path d="M-27-10q7-8 14 0M13-10q7-8 14 0" fill="none" ${O}/>`:`<circle cx="-20" cy="-8" r="9.5" fill="#fff" ${O}/><circle cx="20" cy="-8" r="9.5" fill="#fff" ${O}/><circle cx="-18" cy="-7" r="4.5" fill="${I}"/><circle cx="18" cy="-7" r="4.5" fill="${I}"/><circle cx="-16.5" cy="-9" r="1.5" fill="#fff"/><circle cx="19.5" cy="-9" r="1.5" fill="#fff"/>`;
+ const br=m=='mad'?`<path d="M-31-25l17 6M31-25l-17 6" ${O}/>`:'';
+ const mo=m=='ko'?`<path d="M-12 11q12 13 24 0" fill="none" ${O}/>`:m=='mad'?`<path d="M-11 13q13 7 22-2" fill="none" ${O}/>`:`<path d="M-12 8q12 16 24 0z" fill="#f9a8b8" ${O}/>`;
+ return`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="-29" cy="8" rx="6" ry="4" fill="#f48fa8" opacity=".55"/><ellipse cx="29" cy="8" rx="6" ry="4" fill="#f48fa8" opacity=".55"/>${e}${br}${mo}</g>`};
+const wrap=(n,b)=>`<svg viewBox="0 0 200 190" role="img" aria-label="${n}"><ellipse cx="100" cy="174" rx="62" ry="7" fill="${I}" opacity=".13"/><g filter="url(#sh)">${b}</g></svg>`;
+const boss=(i,m='mad')=>{const b=B[i];return wrap(T[i].b,b[0]+neck+b[1]+head+b[2]+face(100,80,m,.72)+nose+b[3]+b[4])};
+const hero=m=>wrap('Magnis',`<path d="M32 38v62a68 68 0 0 0 136 0V38h-44v60a24 22 0 0 1-48 0V38z" fill="url(#gR)" ${O}/><path d="M32 38h44v26H32zM124 38h44v26h-44z" fill="url(#gM)" ${O}/>${hi('M44 74v26q1 18 12 30')}${m=='ko'?'':`<path d="M42 12l8 14M66 8l-5 17M158 12l-8 14M134 8l5 17" stroke="#5b86e5" stroke-width="4" stroke-linecap="round"/>`}${face(100,142,m,.68)}`);
+/* Būsena */
+const KEY='fizikos-bosu-arena';const P0=()=>({sel:[0,1],mode:'c',len:'10',hint:false,snd:true,w:{},won:[],gifts:0,rec:0});let P=P0();
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S={v:'home'},tm=0,ac;
+const snd=(a,d=.12)=>{if(!P.snd)return;try{ac=ac||new AudioContext();a.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)})}catch(e){}};
+/* Užduotys: id = tema-režimas-numeris */
+const ids=(t,m)=>[...(m=='u'?[]:T[t].f.flatMap((_,i)=>m=='x'?[`${t}-c-${i}`,`${t}-f-${i}`]:[`${t}-${m}-${i}`])),...(m=='u'||m=='x'?T[t].u.map((_,i)=>`${t}-u-${i}`):[])];
+const wt=id=>P.w[id]??3;
+const wpick=a=>{let s=a.reduce((n,i)=>n+wt(i),0)*Math.random();for(const i of a)if((s-=wt(i))<=0)return i;return a[0]};
+const make=id=>{const [t,m,i]=id.split('-'),k=T[t][m=='u'?'u':'f'][i],q={id,t:+t};
+ if(m=='f')return{...q,text:k[0],lab:k[1]+' = ?',a:k[2],opts:shuf([k[2],...k[3]]),sol:`${k[1]} = ${X(k[2])}`};
+ if(m=='u'&&Array.isArray(k))return{...q,text:k[0],a:k[1],opts:shuf([k[1],...k[2]]),sol:k[1]};
+ const g=m=='u'?k():k[4]();
+ return{...q,text:g[0].replace(/(\d) (?=[A-Za-zΩ°])/g,'$1\u00a0').replace(/ = (?=[\d?])/g,'\u00a0=\u00a0'),a:g[1],unit:g[2],hint:m=='c'?`${k[1]} = ${X(k[2])}`:'',sol:m=='c'?`${k[1]} = ${X(k[2])} = ${X(g[3])} = ${N(g[1])} ${g[2]}`:`${g[3]} = ${N(g[1])} ${g[2]}`}};
+const known=t=>{const a=ids(t,'x').filter(i=>i in P.w);return a.length?a.reduce((n,i)=>n+P.w[i],0)/a.length:null};
+const HP=4;
+const newBoss=()=>{let c=P.sel.filter(t=>!S.met.includes(t));if(!c.length){S.met=[];c=P.sel.filter(t=>P.sel.length<2||t!=S.boss)}
+ S.boss=c.sort((a,b)=>(known(b)??3)-(known(a)??3)+Math.random()-.5)[0];S.met.push(S.boss);S.hp=S.max=HP};
+const start=only=>{S={v:'game',i:0,ok:0,str:0,best:0,to:0,ko:[],bad:[],met:[],soon:[],last:'',only:only||null,n:only?only.length:P.len=='t'?0:+P.len,left:180,inp:''};
+ if(only){S.boss=+only[0].split('-')[0];S.hp=S.max=only.length}else newBoss();next()};
+const next=()=>{clearTimeout(tm);if(S.n&&S.i>=S.n||!S.n&&S.left<=0)return end();
+ if(S.hp<=0)newBoss();
+ let id;if(S.only)id=S.only[S.i];else{const again=S.soon.findIndex(e=>e.at<=S.i&&+e.id.split('-')[0]==S.boss);
+  if(again>=0)id=S.soon.splice(again,1)[0].id;else{const a=ids(S.boss,P.mode),b=a.filter(x=>x!=S.last);id=wpick(b.length?b:a)}}
+ S.last=id;S.q=make(id);S.ph='ask';S.inp='';S.i++;draw()};
+const end=()=>{clearTimeout(tm);S.v='res';S.when=Date.now();if(S.ph=='ask')S.i=Math.max(0,S.i-1);draw();snd([392,523,659,784])};
+const answer=v=>{if(S.ph!='ask')return;const q=S.q,ok=String(v)===String(q.a);S.given=v;S.ph=ok?'good':'bad';
+ if(ok){S.ok++;S.str++;S.best=Math.max(S.best,S.str);S.hp--;P.w[q.id]=Math.max(1,wt(q.id)-1);snd([523,784]);
+  if(S.hp<=0){S.ko.push(S.boss);if(!S.only&&!P.won.includes(S.boss))P.won.push(S.boss);snd([523,659,784,1047])}
+  if(++S.to>=5){S.to=0;S.bonus=true}
+ }else{S.str=0;S.to=0;P.w[q.id]=Math.min(9,wt(q.id)+3);if(!S.bad.some(b=>b.id==q.id))S.bad.push({id:q.id,text:q.text,sol:q.sol});S.soon.push({id:q.id,at:S.i+2});snd([220,165],.18)}
+ save();draw();if(ok)tm=setTimeout(go,S.hp<=0?6000:1000)};
+const go=()=>{clearTimeout(tm);if(S.bonus){S.bonus=false;return menu()}next()};
+const press=k=>{if(S.v!='game'||S.ph!='ask'||S.q.opts)return;if(k=='del')S.inp=S.inp.slice(0,-1);else if(k=='ok'){if(S.inp)answer(+S.inp);return}else if(S.inp.length<8)S.inp=S.inp=='0'?k:S.inp+k;$('inp').textContent=S.inp?N(S.inp):'\u00a0'};
+/* Ekranai */
+const lv=t=>{const k=known(t);return k==null?'':k<=2?'moku':k<4?'mokausi':'sunku'};
+const home=()=>`<div class="wrap home"><section class="poster"><h1>Fizikos dvikova</h1><p>Stok į dvikovą su garsiais mokslininkais! Keturi teisingi atsakymai – ir meistras įveiktas. Surink visą dešimtuką!</p><div class="gang">${T.map((t,i)=>`<figure style="${col(i)}" class="${P.won.includes(i)?'':'no'}">${boss(i,P.won.includes(i)?'ko':'mad')}<figcaption>${t.b}</figcaption></figure>`).join('')}</div><p><b>Įveikta meistrų: ${P.won.length} iš ${T.length}</b>${P.gifts?`<br>Surinkta dovanų: ${P.gifts}`:''}</p>${P.won.length?'<button data-a="dipall" class="pri">Kolekcijos diplomas mokytojai</button>':''}</section>
+<section class="set"><div><h2>Ką mokysimės?</h2><div class="four modes" role="radiogroup" aria-label="Režimas">${[['c','Skaičiuok'],['f','Formulės'],['u','Vienetai'],['x','Viskas']].map(m=>`<button role="radio" aria-checked="${P.mode==m[0]}" data-m="${m[0]}">${m[1]}</button>`).join('')}</div></div>
+<div><h2>Pasirink temas</h2><div class="top">${T.map((t,i)=>`<button style="${col(i)}" aria-pressed="${P.sel.includes(i)}" data-t="${i}">${t.n}<small>${lv(i)}</small></button>`).join('')}</div><div class="row small" style="margin-top:10px"><button data-a="all">Visos</button><button data-a="none">Išvalyti</button><button data-a="hard">Sunkiosios</button></div></div>
+<div><h2>Kiek užduočių?</h2><div class="four" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="radiogroup" aria-label="Kiekis">${[['10','10'],['20','20'],['t','3 minutės']].map(m=>`<button role="radio" aria-checked="${P.len==m[0]}" data-l="${m[0]}">${m[1]}</button>`).join('')}</div></div>
+<div class="row small"><button data-a="book">Formulynas</button><button data-a="hint" aria-pressed="${P.hint}">Rodyti formulę: ${P.hint?'taip':'ne'}</button><button data-a="snd" aria-pressed="${P.snd}">Garsas: ${P.snd?'taip':'ne'}</button>${P.won.length||P.gifts||Object.keys(P.w).length?'<button data-a="rst">Pradėti iš naujo</button>':''}</div>
+<button class="go" data-a="start">${P.sel.length?'Pradėti dvikovą':'Pažymėk bent vieną temą'}</button></section></div>`;
+const clock=()=>`${Math.floor(S.left/60)}:${String(S.left%60).padStart(2,'0')}`;
+const game=()=>{const q=S.q,g=S.ph=='good',b=S.ph=='bad',ko=S.hp<=0;
+ return`<div class="wrap game" style="${col(S.boss)}"><div class="hud"><span id="cl">${S.n?`Užduotis ${S.i} iš ${S.n}`:clock()}</span><span>Iš eilės: ${S.str}</span><span>Iki premijos: ${S.to}/5</span><button data-a="end">Baigti</button></div>
+<div class="fld"><div class="stage"><div class="${g?'jab':''}">${hero(b?'ko':'ok')}</div><div class="hp">${T[S.boss].b}<div class="bar" role="img" aria-label="Iki pergalės liko ${S.hp} iš ${S.max}">${Array.from({length:S.max},(_,i)=>`<i class="${i<S.hp?'':'off'}"></i>`).join('')}</div></div><div class="${g?'hit':''}">${boss(S.boss,ko?'ko':'mad')}</div></div>
+<div class="q"><p class="big">${q.text}</p>${q.lab?`<p class="big">${q.lab}</p>`:''}${P.hint&&q.hint&&S.ph=='ask'?`<span class="hint">${q.hint}</span>`:''}</div>
+<div aria-live="polite">${g?`<div class="fb good"><p class="big">${ko?`${T[S.boss].b} įveiktas!`:pick(['Taip!','Puiku!','Tiesiai į taikinį!','Šaunu!'])}</p><p class="sol">${q.sol}</p>${ko?`<p class="more">${FA[S.boss]}</p><button data-a="next" class="pri" style="width:100%">Toliau</button>`:''}</div>`:b?`<div class="fb"><p class="big">Dar ne!</p><p>Tavo atsakymas: <s>${typeof S.given=='number'?N(S.given)+' '+(q.unit||''):q.lab?X(S.given):S.given}</s></p><p class="sol">${q.sol}</p>${q.id.includes('-f-')?`<div class="more"><b>${T[q.t].n}</b><p>${T[q.t].f.map(f=>`<span style="display:inline-block;margin:4px 12px">${f[1]} = ${X(f[2])}</span>`).join('')}</p></div>`:''}<button data-a="next" class="pri" style="width:100%">Toliau</button></div>`:''}</div>
+${S.ph!='ask'?'':q.opts?`<div class="opt">${q.opts.map((o,i)=>`<button data-o="${i}">${q.lab?X(o):o}</button>`).join('')}</div>`:`<div class="ans"><b id="inp" aria-label="Tavo atsakymas" aria-live="polite">${S.inp?N(S.inp):'\u00a0'}</b>${q.unit}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="del" data-k="del">Trinti</button><button data-k="0">0</button><button class="ok" data-k="ok">Tikrinti</button></div>`}</div></div>`};
+const res=()=>{const p=S.i?S.ok/S.i:0,k=S.ko.length;
+ return`<div class="wrap res"><div class="pic">${p>=.5?hero('ok'):hero('ko')}</div><h1>${!S.i?'Dvikova nutraukta':p>=.95?'Fizikos legenda':p>=.8?'Meistrų nugalėtojas':p>=.5?'Stiprus varžovas':'Dvikovos naujokas'}</h1>
+<div class="nums"><div><b>${S.ok}/${S.i}</b>teisingi atsakymai</div><div><b>${S.best}</b>ilgiausia serija</div><div><b>${k}</b>įveikti meistrai</div></div>
+${S.bad.length?`<div class="err"><h2>Verta pakartoti</h2>${S.bad.map(b=>`<p>${b.text}<br><b>${b.sol}</b></p>`).join('')}</div>`:''}
+${k&&!S.only?`<div class="send"><h2>Iššūkis įveiktas!</h2><p>Nusiųsk mokytojai savo diplomą.</p><button data-a="dip" class="pri">Gauti diplomą</button></div>`:S.i&&!S.only?'<p>Įveik bent vieną meistrą ir gausi diplomą.</p>':''}
+<div class="row"><button data-a="start" class="pri">Dar kartą</button>${S.bad.length?'<button data-a="only" style="background:var(--sun)">Tik mano klaidos</button>':''}<button data-a="home">Keisti temas</button></div></div>`};
+const draw=()=>{const v=S.v;$('app').innerHTML=v=='home'?home():v=='game'?game():res();if(v=='game'&&S.ph=='bad')document.querySelector('[data-a=next]').focus({preventScroll:false})};
+const book=()=>{$('dlg').innerHTML=`<h2>Formulynas</h2><div class="tab">${T.map(t=>`<div><h2>${t.n}</h2>${t.f.map(f=>`<p>${f[1]} = ${X(f[2])}</p>`).join('')}</div>`).join('')}</div><button data-a="shut" style="width:100%">Uždaryti</button>`;$('dlg').showModal()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k)return press(d.k);if(d.o)return S.ph=='ask'&&answer(S.q.opts[d.o]);
+ if(d.m)P.mode=d.m;else if(d.l)P.len=d.l;else if(d.t){const t=+d.t;P.sel=P.sel.includes(t)?P.sel.filter(x=>x!=t):[...P.sel,t]}
+ else switch(d.a){case'all':P.sel=T.map((_,i)=>i);break;case'none':P.sel=[];break;
+  case'hard':{const h=T.map((_,i)=>i).filter(i=>(known(i)??0)>3);P.sel=h.length?h:[3,5,6,9];break}
+  case'hint':P.hint=!P.hint;break;case'snd':P.snd=!P.snd;break;case'book':return book();case'rst':return $('rst').showModal();case'shut':return $('dlg').close();
+  case'start':if(P.sel.length){start();scrollTo(0,0)}return;case'only':start(shuf(S.bad.map(x=>x.id)));scrollTo(0,0);return;
+  case'next':return go();case'end':return end();case'dip':return dip(false);case'dipall':return dip(true);case'home':S={v:'home'};draw();scrollTo(0,0);return;default:return}
+ const sel=Object.entries(d)[0];save();draw();document.querySelector(`[data-${sel[0]}="${sel[1]}"]`)?.focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(S.v!='game'||document.querySelector('dialog[open]')||S.ph!='ask'||e.ctrlKey||e.metaKey)return;
+ if(S.q.opts){if(/^[1-4]$/.test(e.key))answer(S.q.opts[e.key-1])}
+ else if(/^\d$/.test(e.key))press(e.key);else if(e.key=='Backspace')press('del');else if(e.key=='Enter'&&!e.target.closest('[data-a]')){e.preventDefault();press('ok')}});
+setInterval(()=>{if(S.v=='game'&&!S.n&&S.ph=='ask'&&!document.querySelector('dialog[open]')){S.left--;if(S.left<=0)end();else $('cl').textContent=clock()}},1000);
+/* Diplomas: piešinys sudedamas į vieną SVG, tekstas rašomas ant drobės, rezultatas – PNG paveikslas */
+const PR=[['Puikus darbas! Didžiuojuosi Tavo žiniomis.','Labai gerai! Iki aukso trūksta visai nedaug.','Geras startas! Treniruokis toliau – Tau pavyks.'],['Nuostabu! Didžiuojuosi Tavo užsispyrimu ir žiniomis.','Šauniai! Tavo kolekcija sparčiai auga.','Puiki pradžia! Laukiu kitų Tavo pergalių.']];
+let DP=null,dn=0,dt=0;
+const MED=[['Auksinis','#fff0a0','#e9b53c'],['Sidabrinis','#eef1f6','#a3acbe'],['Bronzinis','#ffd9b8','#cf8a55']];
+const dip=all=>{const w=all?[...P.won]:[...new Set(S.ko)],p=all?0:S.ok/S.i;
+ DP={all,w,ok:S.ok,n:S.i,best:S.best,m:all?(w.length>=10?0:w.length>=5?1:2):(p>=.95?0:p>=.8?1:2),d:new Date(all?Date.now():S.when||Date.now()).toLocaleDateString('lt-LT',{dateStyle:'long'})};
+ $('dst').textContent='';$('dip').showModal();paint()};
+const paint=async()=>{const me=++dn,D=DP,cols=D.w.length>5?5:D.w.length,sz=D.w.length==1?330:D.w.length<=3?270:D.w.length<=4?196:160,defs=[...document.querySelectorAll('svg defs')].map(d=>d.innerHTML).join('');
+ const put=(g,x,y,w)=>g.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*.95}" `),rows=Math.ceil(D.w.length/5),y0=rows>1?545:565+(330-sz)/2;
+ const pics=D.w.map((t,i)=>{const r=Math.floor(i/5),c=i%5,inr=r==rows-1?D.w.length-r*5:5,x=540-inr*(sz+12)/2+6+c*(sz+12),y=y0+r*200;return`<rect x="${x}" y="${y}" width="${sz}" height="${sz*1.12}" rx="24" fill="${C[t][0]}"/>`+put(boss(t,'ko'),x+sz*.04,y+sz*.02,sz*.92)}).join('');
+ const M=MED[D.m],svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350"><defs>${defs}<linearGradient id="bgd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cddcfb"/><stop offset=".5" stop-color="#f1ecfb"/><stop offset="1" stop-color="#f9cfe0"/></linearGradient></defs><rect width="1080" height="1350" fill="url(#bgd)"/><rect x="44" y="44" width="992" height="1262" rx="48" fill="#fff"/><rect x="64" y="64" width="952" height="1222" rx="34" fill="none" stroke="#cddcfb" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>${put(hero('ok'),88,84,190)}<path d="M856 190l-26 92 44-22 44 22-26-92z" fill="#aec6f8" stroke="${I}" stroke-width="4" stroke-linejoin="round"/><circle cx="874" cy="160" r="66" fill="${M[1]}" stroke="${I}" stroke-width="4"/><circle cx="874" cy="160" r="50" fill="none" stroke="${M[2]}" stroke-width="5"/><path d="M874 126l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="${M[2]}"/>${pics}<rect x="110" y="955" width="860" height="130" rx="28" fill="#f5f7fb"/></svg>`;
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ try{await Promise.all([im.decode(),document.fonts.load('800 40px Rubik','Įš'),document.fonts.load('500 40px Rubik','Įš')])}catch(e){}
+ if(me!=dn)return;const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');c.drawImage(im,0,0,1080,1350);c.textAlign='center';
+ const tx=(t,x,y,z,w,col,mx=880)=>{do{c.font=`${w} ${z}px Rubik,system-ui,sans-serif`}while(c.measureText(t).width>mx&&(z-=2)>16);c.fillStyle=col;c.fillText(t,x,y)};
+ const nm=$('who').value.trim();
+ tx('Fizikos dvikova',555,160,54,800,'#1b2233',460);tx(M[0]+' diplomas',555,216,34,500,'#5b6476',440);
+ tx(D.all?(D.w.length==10?'Visi meistrai įveikti!':'Meistrų kolekcija'):'Iššūkis įveiktas!',540,372,78,800,'#24489a');
+ tx(nm||'Fizikos dvikovos dalyvis',540,452,50,800,'#a12a5e');tx(D.w.length==1?'įveikė meistrą':'įveikė meistrus',540,506,32,500,'#5b6476');
+ D.w.forEach((t,i)=>{const r=Math.floor(i/5),k=i%5,inr=r==rows-1?D.w.length-r*5:5;tx(T[t].b,540-inr*(sz+12)/2+6+k*(sz+12)+sz/2,y0+r*200+sz*1.12-sz*.055,sz>200?34:25,700,C[t][1],sz-10)});
+ (D.all?[[`${D.w.length} iš 10`,'įveikti meistrai']]:[[`${D.ok} iš ${D.n}`,'teisingi atsakymai'],[D.best,'ilgiausia serija']]).forEach((a,i,l)=>{const x=l.length>1?325+i*430:540;tx(String(a[0]),x,1022,56,800,'#1b2233',400);tx(a[1],x,1064,28,500,'#5b6476',400)});
+ tx(PR[+D.all][D.m],540,1148,36,700,'#0b5f58',860);tx(D.d,540,1204,28,500,'#5b6476');tx('Fizikos mokytoja – Judita Baronienė',540,1250,30,700,'#5b3aa0');
+ const url=cv.toDataURL('image/png');$('dimg').src=url;D.blob=new Blob([Uint8Array.from(atob(url.split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'})};
+$('who').addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(paint,250)});
+$('dx').addEventListener('click',()=>$('dip').close());
+$('cpi').addEventListener('click',async()=>{$('dst').textContent='Kopijuojama…';try{await Promise.race([navigator.clipboard.write([new ClipboardItem({'image/png':DP.blob})]),new Promise((_,n)=>setTimeout(n,4000))]);$('dst').textContent='Nuotrauka nukopijuota. Įklijuok ją į žinutę mokytojai.'}catch(e){$('dst').textContent='Nukopijuoti nepavyko. Įrašyk nuotrauką arba padaryk ekrano nuotrauką.'}});
+$('cpt').addEventListener('click',async()=>{const D=DP,n=$('who').value.trim(),t=`Įveikiau iššūkį žaidime „Fizikos dvikova“!${n?'\n'+n:''}\nĮveikti meistrai: ${D.w.map(i=>T[i].b).join(', ')}\n${D.all?`Kolekcija: ${D.w.length} iš 10`:`Teisingi atsakymai: ${D.ok} iš ${D.n}`}\n${D.d}`;try{await navigator.clipboard.writeText(t);$('dst').textContent='Tekstas nukopijuotas. Įklijuok jį į žinutę mokytojai.'}catch(e){$('dst').textContent='Nukopijuoti nepavyko. Padaryk ekrano nuotrauką.'}});
+/* Premija: g Mėnulyje 1,6 m/s², variklis suteikia 4 m/s² į viršų */
+let L=null,on=false;const stars=Array.from({length:40},()=>[r(0,640),r(0,300)]);
+const reset=()=>{L={h:60,v:0,fuel:100,st:'fly',t:0};$('bt').textContent='Leiskis ne greičiau kaip 3 m/s. Kad stabdytum, laikyk nuspaustą mygtuką arba tarpo klavišą.';$('thr').textContent='Laikyk ir stabdyk'};
+const moon=()=>{reset();L.st='wait';$('bon').showModal();requestAnimationFrame(loop)};
+const loop=t=>{if(!$('bon').open)return;const d=Math.min(.04,(t-(L.t||t))/1000);L.t=t;
+ if(L.st=='fly'){const f=on&&L.fuel>0;L.v+=(1.6-(f?4:0))*d;L.h-=L.v*d;if(f)L.fuel=Math.max(0,L.fuel-14*d);if(L.h>70){L.h=70;L.v=Math.max(0,L.v)}
+  if(L.h<=0){L.h=0;const ok=L.v<=3;L.st=ok?'ok':'bad';on=false;$('bt').textContent=ok?`Nusileidai! Greitis ${N(L.v.toFixed(1))} m/s.`:`Per greitai: ${N(L.v.toFixed(1))} m/s. Įjunk variklį anksčiau.`;$('thr').textContent='Bandyti dar kartą';snd(ok?[523,659,784,1047]:[196,147],.16)}}
+ const c=$('moon').getContext('2d'),y=335-L.h*4.1;{const g=c.createLinearGradient(0,0,0,350);g.addColorStop(0,'#2f3557');g.addColorStop(1,'#5a5f8c');c.fillStyle=g}c.fillRect(0,0,640,400);c.fillStyle='#cddcfb';c.strokeStyle='#2b3245';c.lineWidth=2;c.beginPath();c.arc(560,120,30,0,7);c.fill();c.stroke();c.fillStyle='#a6dba0';c.beginPath();c.ellipse(552,112,13,9,.5,0,7);c.ellipse(570,130,9,7,0,0,7);c.fill();c.fillStyle='#fff';stars.forEach(s=>c.fillRect(s[0],s[1],3,3));
+ c.fillStyle='#e6e3ee';c.fillRect(0,350,640,50);c.fillStyle='#cdc8dc';[[90,372,40],[300,380,60],[540,368,46]].forEach(k=>{c.beginPath();c.ellipse(k[0],k[1],k[2],9,0,0,7);c.fill()});c.fillStyle='#84c77e';c.fillRect(260,346,120,8);
+ c.save();c.translate(320,y);if(L.st=='bad')c.rotate(.5);if(on&&L.st=='fly'&&L.fuel>0){c.fillStyle='#ffb347';c.beginPath();c.moveTo(-10,6);c.lineTo(10,6);c.lineTo(0,r(28,44));c.fill()}
+ c.strokeStyle='#e6e3ee';c.lineWidth=4;c.beginPath();c.moveTo(-16,0);c.lineTo(-28,14);c.moveTo(16,0);c.lineTo(28,14);c.stroke();c.lineWidth=2.5;c.fillStyle='#f6a7bd';c.beginPath();c.roundRect(-20,-42,40,46,14);c.fill();c.stroke();c.fillStyle='#dff1ff';c.beginPath();c.arc(0,-24,9,0,7);c.fill();c.stroke();c.restore();
+ c.fillStyle='#fff';c.font='700 24px Rubik,sans-serif';c.fillText(`Aukštis ${Math.round(L.h)} m`,18,34);c.fillStyle=L.v>3?'#ffc2c8':'#bff0cf';c.fillText(`Greitis ${N(L.v.toFixed(1))} m/s`,18,66);c.fillStyle='#fff';c.fillText(`Kuras ${Math.round(L.fuel)} %`,470,34);
+ requestAnimationFrame(loop)};
+const push=()=>{if(L.st=='ok'||L.st=='bad'){reset();L.st='wait';return}if(L.st=='wait')L.st='fly';on=true};
+$('thr').addEventListener('pointerdown',e=>{e.preventDefault();push()});for(const x of['pointerup','pointercancel'])addEventListener(x,()=>on=false);
+$('thr').addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if($('bon').open&&e.key==' '&&e.target!=$('bx')){e.preventDefault();if(!e.repeat)push()}});addEventListener('keyup',e=>{if(e.key==' ')on=false});
+$('bx').addEventListener('click',()=>$('bon').close());$('bon').addEventListener('close',()=>{on=false;if(S.v=='game')next()});
+/* Dovanų bėgimas: herojus šoka per kliūtis, liniuotės – platformos, spyruoklė išmeta aukštyn */
+const gift=(a='#f9cfe0',b='#8a5cd6')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="120" height="120"><path d="M30 16q-16-16-18-4 0 8 18 6 18 2 18-6-2-12-18 4z" fill="${b}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect x="9" y="26" width="42" height="28" rx="4" fill="${a}" stroke="${I}" stroke-width="3"/><rect x="6" y="17" width="48" height="12" rx="4" fill="${a}" stroke="${I}" stroke-width="3"/><path d="M25 17h10v37H25z" fill="${b}" stroke="${I}" stroke-width="2.5"/><path d="M14 34v13" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>`;
+const OB={
+ svarstis:[46,50,`<path d="M17 14a6 6 0 1 1 12 0" fill="none" stroke="${I}" stroke-width="5"/><path d="M12 14h22l9 32q1 3-3 3H6q-4 0-3-3z" fill="#cdb9f3" stroke="${I}" stroke-width="2.5"/><path d="M13 20l-4 18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`],
+ liepsna:[38,54,`<path d="M19 3c4 12 17 16 16 32a16 16 0 0 1-32 0c0-8 5-10 6-17 4 2 5 5 6 8 3-6 5-13 4-23z" fill="#ffb98a" stroke="#d9572b" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 28c3 6 8 8 7 14a7 7 0 0 1-14 0c0-6 5-8 7-14z" fill="#fff0a0"/><path d="M8 51h22" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`],
+ knygos:[60,42,`<rect x="6" y="28" width="50" height="12" rx="3" fill="#aec6f8" stroke="${I}" stroke-width="2.5"/><rect x="3" y="16" width="48" height="12" rx="3" fill="#f6c0d0" stroke="${I}" stroke-width="2.5"/><rect x="9" y="4" width="46" height="12" rx="3" fill="#aee0a8" stroke="${I}" stroke-width="2.5"/><path d="M14 10h20M9 22h20M13 34h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`],
+ spyruokle:[52,34,`<path d="M12 31h28M14 26q26 3 25-3 0-4-25-4M14 19q26 2 25-4" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M12 31h28M14 26q26 3 25-3 0-4-25-4M14 19q26 2 25-4" fill="none" stroke="#c9cfdb" stroke-width="2.5" stroke-linecap="round"/><rect x="5" y="4" width="42" height="9" rx="4" fill="#ffd76b" stroke="${I}" stroke-width="2.5"/>`]};
+const IM={};
+const load=()=>{if(IM.g0)return;const mk=(k,x)=>{IM[k]=new Image();IM[k].src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)};
+ [['#f9cfe0','#8a5cd6'],['#bfe9e3','#e8772e'],['#fff0a0','#d63c76']].forEach((c,i)=>mk('g'+i,gift(...c)));
+ for(const k in OB)mk(k,`<svg xmlns="http://www.w3.org/2000/svg" width="${OB[k][0]*3}" height="${OB[k][1]*3}" viewBox="0 0 ${OB[k][0]} ${OB[k][1]}">${OB[k][2]}</svg>`)};
+const GY=330,HX=96,LIM=45;let Q=null;
+const rnew=()=>{Q={st:'wait',t:0,x:0,y:GY,vy:0,on:true,air:0,buf:0,lives:3,inv:0,got:0,row:0,sh:false,it:[],nx:620,W:$('rc').clientWidth<520?460:720,pop:[],last:-1}};
+/* Atkarpos dedamos priekyje; v – dabartinis greitis, nuo jo priklauso tarpai */
+const fill=v=>{while(Q.nx<Q.x+Q.W+200){const x=Q.nx,G=(dx,h)=>Q.it.push({k:'g',c:r(0,2),x:x+dx,y:GY-h,w:34,h:34}),B=(dx,k=pick(['svarstis','liepsna','knygos']))=>Q.it.push({k,x:x+dx,y:GY,w:OB[k][0],h:OB[k][1]});
+  let p;do p=r(0,4);while(p==Q.last);Q.last=p;
+  if(p==0){B(60);G(-10,85);G(66,130);G(142,85);Q.nx+=220+v*.75}
+  if(p==1){G(0,30);G(60,30);G(120,30);Q.nx+=170+v*.45}
+  if(p==2){Q.it.push({k:'pl',x,y:GY-88,w:270,h:18});G(50,132);G(120,132);G(190,132);B(150);Q.nx+=290+v*.8}
+  if(p==3){Q.it.push({k:'spyruokle',x,y:GY,w:52,h:34});G(v*.22,140);G(v*.4,188);G(v*.58,180);Q.nx+=v*1.05+150}
+  if(p==4){B(0);G(6,120);B(v*1.02);G(v*1.02+6,120);Q.nx+=v*1.8+60}}};
+const jump=()=>{Q.buf=.13};
+const step=(d,hold)=>{Q.t+=d;const v=235+Math.min(95,Q.t*2.4);Q.v=v;Q.x+=v*d;fill(v);Q.inv=Math.max(0,Q.inv-d);Q.buf-=d;Q.air=Q.on?0:Q.air+d;
+ if(Q.buf>0&&Q.air<.09&&Q.vy>=0){Q.vy=-690;Q.on=false;Q.air=1;Q.buf=0;Q.cut=true;snd([440,620],.05)}
+ if(Q.cut&&!hold&&Q.vy<-330){Q.vy=-330;Q.cut=false}
+ const y0=Q.y;Q.vy+=1900*d;Q.y+=Q.vy*d;Q.on=false;if(Q.y>=GY){Q.y=GY;Q.vy=0;Q.on=true}
+ for(const o of Q.it){const x=o.x-Q.x;if(o.k=='pl'){if(Q.vy>=0&&x<HX+16&&x+o.w>HX-16&&y0<=o.y+1&&Q.y>=o.y){Q.y=o.y;Q.vy=0;Q.on=true}continue}
+  if(o.off)continue;
+  if(o.k=='g'){if(Math.abs(x+17-HX)<38&&o.y>Q.y-88&&o.y-34<Q.y){o.off=1;Q.got++;Q.pop.push({x:HX+20,y:o.y-30,t:.6});snd([784,1047],.06);if(++Q.row>=5){Q.row=0;Q.sh=true}}else if(x<HX-60){o.off=2;Q.row=0}continue}
+  const hit=x+7<HX+17&&x+o.w-7>HX-17&&Q.y>GY-o.h+9;
+  if(!hit)continue;
+  if(o.k=='spyruokle'){if(Q.vy>=0){Q.vy=-800;Q.y=GY-o.h;Q.on=false;Q.air=1;Q.cut=false;o.sq=.25;snd([330,494,740],.06)}continue}
+  if(Q.inv>0)continue;o.off=3;Q.inv=1.4;Q.row=0;if(Q.sh){Q.sh=false;snd([392,330],.08)}else{Q.lives--;snd([196,147],.12)}}
+ Q.it=Q.it.filter(o=>o.x+o.w>Q.x-80);Q.pop=Q.pop.filter(p=>(p.t-=d)>0);
+ if(Q.lives<=0||Q.t>=LIM)rend()};
+const dov=n=>n%10==1&&n%100!=11?'dovaną':n%10==0||(n%100>10&&n%100<20)?'dovanų':'dovanas';
+const rend=()=>{Q.st='end';Q.e=performance.now();hold=false;const nr=Q.got>P.rec;P.gifts+=Q.got;P.rec=Math.max(P.rec,Q.got);save();$('rt').textContent=`Surinkai ${Q.got} ${dov(Q.got)}! ${nr?'Tai naujas rekordas.':`Rekordas – ${P.rec}.`}`;$('rgo').textContent='Toliau';$('rx').hidden=true;snd([523,659,784,1047])};
+/* Jaunasis fizikas: (0;0) – pėdos, žiūri į dešinę; f – žingsnio fazė */
+const man=(c,f,air,ow)=>{const L=(w,col,...p)=>{for(const [lw,cl]of[[w+4,I],[w,col]]){c.lineWidth=lw;c.strokeStyle=cl;c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}},P=(col,d,lw=2.2)=>{const p=new Path2D(d);if(col){c.fillStyle=col;c.fill(p)}c.lineWidth=lw;c.strokeStyle=I;c.stroke(p)};
+ c.lineCap=c.lineJoin='round';const bob=air?0:-Math.abs(Math.cos(f))*3;c.save();c.translate(0,bob);
+ const leg=(a,k,col)=>{const kx=Math.sin(a)*13,ky=-27+Math.cos(a)*12,b=a-k,x=kx+Math.sin(b)*12,y=Math.min(ky+Math.cos(b)*12,-4-bob);L(7,col,0,-27,kx,ky,x,y);c.save();c.translate(x,y);c.rotate(Math.max(-1,Math.min(.35,-b*.6))*-1);P('#ffb98a','M-6-3q6-4 9 0l7 2q4 2 2 5h-18q-2-4 0-7z');c.restore()};
+ const arm=(a,col)=>{const ex=-1+Math.sin(a)*10,ey=-45+Math.cos(a)*10,x=ex+Math.sin(a+1.35)*10,y=ey+Math.cos(a+1.35)*10;L(6,col,-1,-45,ex,ey,x,y);c.fillStyle='#f9d8bf';c.strokeStyle=I;c.lineWidth=2;c.beginPath();c.arc(x,y,4.6,0,7);c.fill();c.stroke()};
+ const g=air?[.95,1.5,-.35,.7]:[Math.sin(f)*.95,.25+Math.max(0,-Math.cos(f))*1.15,-Math.sin(f)*.95,.25+Math.max(0,Math.cos(f))*1.15];
+ arm(air?-1.9:Math.sin(f),'#dfe6f5');leg(g[2],g[3],'#6f86c9');leg(g[0],g[1],'#8aa2e6');
+ const w=air?-7:Math.sin(f*2)*2;P('#f7f9ff',`M-9-50q9-6 18 0l4 24q-6 4-13 3q-9 4-${19-w} ${1+w*.4}q7-9 10-28z`);P(null,'M3-51l3 11 2 15',1.8);P('#bfe9e3','M-3-40h7v7h-7z',1.6);
+ c.save();c.translate(2,-68);c.rotate(air?-.08:Math.sin(f*2)*.03);
+ P('#a5674a','M-18 2q-6-6-2-12-2-9 7-11 5-8 13-4 9-3 12 4 7 3 4 10l-4 12-24 8q-8-1-6-7z');
+ P('#fbdcc4','M-10-6q12-8 24-4 4 7 3 13-2 12-14 12-13 0-14-12z');
+ P('#a5674a','M-13 2q-3-14 8-15 14-4 20 5-7 4-13 1-3 6-9 5-1 5-6 4z');
+ L(3,'#8a5cd6',-14,-9,2,-13);P('#cfe8fb','M1-19q8-3 14 1 3 5 0 8-8 3-14-1-2-4 0-8z');c.strokeStyle='#fff';c.lineWidth=1.8;c.beginPath();c.moveTo(5,-15);c.lineTo(9,-16);c.stroke();
+ c.strokeStyle=I;c.lineWidth=2;c.fillStyle='#fbdcc4';c.beginPath();c.arc(-8,4,3.6,0,7);c.fill();c.stroke();
+ if(ow){c.beginPath();c.moveTo(3,-1);c.lineTo(8,3);c.moveTo(8,-1);c.lineTo(3,3);c.moveTo(4,10);c.quadraticCurveTo(8,6,12,10);c.stroke()}
+ else{c.fillStyle='#fff';c.beginPath();c.ellipse(6,1,3.6,4.4,0,0,7);c.fill();c.lineWidth=1.6;c.stroke();c.fillStyle=I;c.beginPath();c.arc(7.3,1.4,2,0,7);c.fill();c.beginPath();c.moveTo(4,8.5);c.quadraticCurveTo(8,12,12.5,7.5);if(air){c.quadraticCurveTo(12,14.5,7.5,13);c.quadraticCurveTo(5,12,4,8.5);c.fillStyle='#f48fa8';c.fill()}c.stroke()}
+ c.fillStyle='#f48fa888';c.beginPath();c.ellipse(-1,7,3.2,2.2,0,0,7);c.fill();c.lineWidth=2;c.beginPath();c.moveTo(15.5,0);c.bezierCurveTo(21,0,21,6,16,5.5);c.fillStyle='#fbdcc4';c.fill();c.stroke();c.restore();
+ arm(air?.75:-Math.sin(f),'#f7f9ff');c.restore()};
+const manImg=()=>{const v=document.createElement('canvas');v.width=280;v.height=320;const c=v.getContext('2d');c.setTransform(3,0,0,3,130,290);man(c,1,true,false);return v.toDataURL()};
+const rdraw=()=>{const cv=$('rc'),k=2,W=Q.W,H=400;if(cv.width!=W*k){cv.width=W*k;cv.height=H*k}const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
+ const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#cddcfb');g.addColorStop(1,'#fdeef4');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='#ffffffcc';for(let i=0;i<5;i++){const x=((i*230-Q.x*.12)%1150+1150)%1150-130,y=66+i%3*38;c.beginPath();c.ellipse(x+40,y,42,14,0,0,7);c.ellipse(x+28,y-11,20,15,0,0,7);c.ellipse(x+54,y-8,17,12,0,0,7);c.fill()}
+ for(const [sp,b,a,col,f]of[[.22,232,30,'#e2d6f7',.008],[.42,272,22,'#cfe9dc',.012]]){c.fillStyle=col;c.beginPath();c.moveTo(0,GY);for(let x=0;x<=W;x+=12)c.lineTo(x,b+Math.sin((x+Q.x*sp)*f)*a+Math.sin((x+Q.x*sp)*f*2.3)*a*.35);c.lineTo(W,GY);c.fill()}
+ c.lineWidth=2.5;c.strokeStyle=I;c.lineJoin=c.lineCap='round';
+ for(let i=0;i<7;i++){const x=((i*170+i%2*50-Q.x*.62)%1190+1190)%1190-60;c.fillStyle='#b07a4a';c.fillRect(x-4,GY-40,8,40);c.fillStyle='#b9e3b3';c.beginPath();c.arc(x,GY-56,24,0,7);c.fill();c.strokeStyle='#7fb878';c.stroke()}
+ c.strokeStyle=I;c.fillStyle='#bfe5b8';c.fillRect(0,GY,W,H-GY);c.fillStyle='#f3dcb4';c.fillRect(0,GY+18,W,H);c.beginPath();c.moveTo(0,GY);c.lineTo(W,GY);c.stroke();c.fillStyle='#e2c48f';for(let i=0;i<12;i++){const x=((i*75-Q.x)%900+900)%900-20;c.beginPath();c.ellipse(x,GY+36+i%3*12,7,3.5,0,0,7);c.fill()}
+ for(const o of Q.it){const x=o.x-Q.x;if(x>W+20)continue;
+  if(o.k=='pl'){c.fillStyle='#ffe9a8';c.beginPath();c.roundRect(x,o.y,o.w,o.h+6,5);c.fill();c.stroke();c.lineWidth=1.5;for(let i=1;i<o.w/10;i++){c.beginPath();c.moveTo(x+i*10,o.y+2);c.lineTo(x+i*10,o.y+(i%5?7:12));c.stroke()}c.lineWidth=2.5}
+  else if(o.k=='g'){if(o.off!=1)c.drawImage(IM['g'+o.c],x,o.y-34+Math.sin(Q.t*5+o.x)*3,34,34)}
+  else if(o.off!=3){const q=o.sq>0?(o.sq-=.016,.65):1;c.drawImage(IM[o.k],x,o.y-o.h*q,o.w,o.h*q)}}
+ const y=Q.y;c.fillStyle='#1b223322';c.beginPath();c.ellipse(HX,GY+3,Math.max(10,26-(GY-y)*.06),4,0,0,7);c.fill();
+ if(!(Q.inv>0&&Math.floor(Q.t*14)%2)){c.save();c.translate(HX,y);man(c,Q.t*13,!Q.on,Q.inv>0);c.restore()}
+ if(Q.sh){c.strokeStyle='#5b86e5';c.fillStyle='#aec6f844';c.lineWidth=3;c.beginPath();c.arc(HX,y-40,50,0,7);c.fill();c.stroke()}
+ c.font='800 20px Rubik,sans-serif';c.textAlign='center';for(const p of Q.pop){c.fillStyle='#5b3aa0';c.fillText('+1',p.x,p.y-(.6-p.t)*50)}
+ c.textAlign='left';c.fillStyle='#ffffffdd';c.beginPath();c.roundRect(10,10,W-20,40,14);c.fill();c.drawImage(IM.g0,20,15,28,28);c.fillStyle='#1b2233';c.fillText(Q.got,54,37);c.textAlign='center';c.fillText(Math.max(0,Math.ceil(LIM-Q.t))+' s',W/2,37);
+ for(let i=0;i<3;i++){const x=W-92+i*30,z=22;c.fillStyle=i<Q.lives?'#f07f95':'#e0e3ee';c.strokeStyle=I;c.lineWidth=2;c.beginPath();c.moveTo(x+11,z+18);c.bezierCurveTo(x-8,z+4,x+3,z-7,x+11,z+2);c.bezierCurveTo(x+19,z-7,x+30,z+4,x+11,z+18);c.fill();c.stroke()}};
+let hold=false,rl=0;
+const rloop=t=>{if(!$('run').open)return;let d=Math.min(.05,(t-(rl||t))/1000);rl=t;if(Q.st=='run')for(;d>0&&Q.st=='run';d-=.012)step(Math.min(d,.012),hold);rdraw();requestAnimationFrame(rloop)};
+const runner=()=>{load();$('run').showModal();rnew();rl=0;fill(235);$('rt').textContent='Šok per kliūtis ir rink dovanas: spausk tarpo klavišą arba liesk paveikslą. Penkios dovanos iš eilės – apsauginis skydas.';$('rgo').textContent='Pirmyn!';$('rx').hidden=false;$('rgo').focus();requestAnimationFrame(rloop)};
+const rpress=()=>{if(Q.st=='wait'){Q.st='run';$('rt').textContent='Palaikyk ilgiau – pašoksi aukščiau.';$('rgo').textContent='Šok!'}else if(Q.st=='run'){hold=true;jump()}};
+const menu=()=>{$('pg').innerHTML=`<button data-b="run" style="--k:#fbe6bf;--ki:#7a5200"><svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#dfe9ff"/><path d="M0 128h240v22H0z" fill="#bfe5b8"/><image href="${manImg()}" x="28" y="8" width="105" height="120"/><g transform="translate(132 88) scale(.85)">${OB.knygos[2]}</g><svg x="140" y="18" width="46" height="46" viewBox="0 0 60 60">${gift().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><svg x="192" y="44" width="36" height="36" viewBox="0 0 60 60">${gift('#bfe9e3','#e8772e').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></svg>Dovanų bėgimas</button><button data-b="moon"><svg viewBox="0 0 240 150" aria-hidden="true"><rect width="240" height="150" fill="#4a5080"/>${stars.slice(0,16).map(p=>`<circle cx="${p[0]*.37}" cy="${p[1]*.38}" r="1.5" fill="#fff"/>`).join('')}<path d="M0 122q120-18 240 0v28H0z" fill="#e6e3ee"/><circle cx="196" cy="36" r="15" fill="#cddcfb" stroke="${I}" stroke-width="2"/><path d="M106 92l-12 16M134 92l12 16" stroke="#e6e3ee" stroke-width="4" stroke-linecap="round"/><path d="M112 92h16l-8 22z" fill="#ffb347"/><rect x="102" y="38" width="36" height="54" rx="17" fill="#f6a7bd" stroke="${I}" stroke-width="2.5"/><circle cx="120" cy="58" r="9" fill="#dff1ff" stroke="${I}" stroke-width="2.5"/></svg>Nusileidimas Mėnulyje</button>`;$('bmenu').showModal()};
+$('pg').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bnext=true;$('bmenu').close();b.dataset.b=='run'?runner():moon()});
+let bnext=false;const after=()=>{if(S.v=='game')next()};
+$('mx').addEventListener('click',()=>$('bmenu').close());$('bmenu').addEventListener('close',()=>{if(bnext)bnext=false;else after()});
+$('run').addEventListener('close',()=>{hold=false;after()});$('rx').addEventListener('click',()=>$('run').close());
+$('rc').addEventListener('pointerdown',e=>{e.preventDefault();rpress()});
+$('rgo').addEventListener('pointerdown',e=>{if(Q.st=='run'){e.preventDefault();rpress()}});
+$('rgo').addEventListener('click',()=>{if(Q.st=='end'){if(performance.now()-Q.e>800)$('run').close()}else if(Q.st=='wait')rpress()});
+for(const x of['pointerup','pointercancel'])addEventListener(x,()=>hold=false);
+addEventListener('keydown',e=>{if(!$('run').open||![' ','ArrowUp'].includes(e.key)||e.target==$('rx')&&Q.st!='run'||Q.st=='end')return;e.preventDefault();if(!e.repeat)rpress()});
+addEventListener('keyup',e=>{if([' ','ArrowUp'].includes(e.key))hold=false});
+$('rno').addEventListener('click',()=>$('rst').close());
+$('ryes').addEventListener('click',()=>{P=P0();try{localStorage.removeItem(KEY)}catch(e){}$('who').value='';S={v:'home'};$('rst').close();draw();scrollTo(0,0)});
+const h=window.claude?.hot,boot=d=>{if(d&&d.S)S=d.S;draw();if(S.v=='game'&&S.ph=='good')tm=setTimeout(go,900)};
+h?.snapshot?.(()=>({S}));h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>

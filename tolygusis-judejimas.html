@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolygusis tiesiaeigis judėjimas – simuliacijos</title>
+<meta name="claude:search" content="Interaktyvios fizikos simuliacijos apie tolygųjį tiesiaeigį judėjimą: lašų bandymas su vežimėliais, automobilis kelyje, sraigės judėjimo lygtis, greičio ir judėjimo grafikai, kūnų susitikimas. Kiekvieną animaciją galima paleisti, sustabdyti ir keisti dydžius slankikliais. Physics motion simulator, uniform motion graphs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F8F2,#121815);--card:light-dark(#FFFFFF,#1C2420);--ink:light-dark(#1B2B24,#EAF1EC);--soft:light-dark(#4A5A52,#AEBDB4);--g:#24703A;--line:light-dark(#D6E0D2,#2E3A34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Rubik',Arial,sans-serif;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#24703A;color:#F6F8F2;padding:28px 20px 22px}
+header .in{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+header h1{font-size:clamp(30px,5vw,50px)}
+header p{margin:0;font-size:18px;color:#DCEFD9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+nav a:hover{border-color:var(--g)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:22px}
+</style>
+<header><div class="in">
+<h1>Tolygusis tiesiaeigis judėjimas</h1>
+<p>Judančios simuliacijos: paleisk, sustabdyk, keisk dydžius ir stebėk grafikus.</p>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+
+<style>
+.sim{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sim:fullscreen{overflow:auto;padding:28px;justify-content:center}
+.sim h2{font-size:clamp(24px,3.4vw,34px)}
+.sim .lead{margin:0;color:var(--soft);max-width:75ch}
+.stage{width:100%;border-radius:12px;overflow:hidden;background:#FBFCF8;border:1px solid #D6E0D2}
+.stage canvas{display:block;width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctrl button{font:700 16px 'Nunito Sans',Arial,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+.ctrl button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ctrl button:focus-visible,.ctrl input:focus-visible{outline:3px solid #B4501E;outline-offset:2px}
+.ctrl label{display:flex;align-items:center;gap:10px;font-weight:700}
+.ctrl input[type=range]{width:180px;accent-color:#24703A;height:30px}
+.ctrl output{min-width:5.5em;font-variant-numeric:tabular-nums}
+.note{margin:0;padding:12px 16px;border-radius:12px;background:light-dark(#E6EFDC,#22302A);font-size:16px}
+.note b{color:light-dark(#24703A,#8CD39A)}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 30px;color:var(--soft);font-size:15px}
+</style>
+<main id="main"></main>
+<footer>Fizikos mokytoja – Judita Baronienė</footer>
+
+<script>
+{
+// ---------- pagalbinės funkcijos ----------
+const fmt=(n,d=1)=>(Math.abs(n)<1e-9?0:n).toFixed(d).replace('.',',').replace('-','−');
+const C={ink:'#1B2B24',soft:'#4A5A52',grid:'#DCE5D8',g:'#24703A',b:'#2B5FA0',o:'#B4501E',red:'#D2432F',road:'#5A5F5C',table:'#C9B79A'};
+const CAR=new Path2D('M4 -14 L4 -40 Q4 -50 14 -51 L38 -53 L56 -76 Q60 -80 66 -80 L100 -80 Q106 -80 110 -76 L126 -55 L142 -52 Q152 -50 152 -40 L152 -14 Z');
+const WIN=new Path2D('M60 -55 L70 -73 L84 -73 L84 -55 Z M90 -55 L90 -73 L102 -73 L116 -55 Z');
+function car(x,y,dir,s=.8,col=C.red){const c=X;c.save();c.translate(x,y);c.scale((dir<0?-1:1)*s,s);c.translate(-78,0);
+ c.fillStyle=col;c.fill(CAR);c.fillStyle='#CFE3F2';c.fill(WIN);c.fillStyle='#7A1F14';c.fillRect(4,-44,6,10);
+ c.fillStyle='#F2DFA0';c.beginPath();c.ellipse(147,-40,5,5,0,0,7);c.fill();
+ for(const w of[36,122]){c.fillStyle='#22302A';c.beginPath();c.arc(w,-12,15,0,7);c.fill();c.fillStyle='#C9D1CC';c.beginPath();c.arc(w,-12,5,0,7);c.fill()}c.restore()}
+function bus(x,y,dir,s=.6){const c=X;c.save();c.translate(x,y);c.scale((dir<0?-1:1)*s,s);c.translate(-100,0);
+ c.fillStyle='#F2B544';rr(0,-86,200,72,12);c.fill();c.fillStyle='#CFE3F2';for(const wx of[14,58,102,146])rr(wx,-74,wx==146?40:34,28,5),c.fill();
+ c.fillStyle='#F2DFA0';c.beginPath();c.ellipse(194,-30,5,6,0,0,7);c.fill();
+ for(const w of[40,160]){c.fillStyle='#22302A';c.beginPath();c.arc(w,-12,15,0,7);c.fill()}c.restore()}
+function snail(x,y,dir,s=1){const c=X;c.save();c.translate(x,y);c.scale((dir<0?-1:1)*s,s);
+ c.fillStyle='#C9A26B';c.beginPath();c.ellipse(0,-8,44,9,0,0,7);c.fill();
+ c.strokeStyle='#8A6A3E';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(30,-12);c.quadraticCurveTo(44,-14,48,-28);c.moveTo(38,-14);c.quadraticCurveTo(44,-24,40,-36);c.stroke();
+ c.fillStyle='#22302A';c.beginPath();c.arc(40,-36,4,0,7);c.arc(48,-28,4,0,7);c.fill();
+ c.fillStyle='#B4501E';c.beginPath();c.arc(-6,-36,28,0,7);c.fill();c.strokeStyle='#F2C9A2';c.lineWidth=5;c.beginPath();c.arc(-6,-36,18,0,7);c.stroke();
+ c.fillStyle='#F2C9A2';c.beginPath();c.arc(-6,-36,7,0,7);c.fill();c.restore()}
+function cart(x,y){const c=X;c.save();c.translate(x,y);c.fillStyle=C.b;rr(-60,-52,120,38,8);c.fill();
+ c.fillStyle='#E9F3FA';c.strokeStyle='#4A5A52';c.lineWidth=3;rr(-20,-104,40,52,6);c.fill();c.stroke();
+ c.fillStyle=C.o;rr(-17,-84,34,29,4);c.fill();c.fillStyle='#4A5A52';c.fillRect(-4,-18,8,10);
+ for(const w of[-38,38]){c.fillStyle='#22302A';c.beginPath();c.arc(w,-13,12,0,7);c.fill()}c.restore()}
+function rr(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,r)}
+function txt(s,x,y,o={}){X.save();X.font=`${o.w||700} ${o.size||22}px ${o.f||"'Nunito Sans',Arial,sans-serif"}`;X.fillStyle=o.col||C.ink;X.textAlign=o.al||'left';X.textBaseline=o.bl||'alphabetic';X.fillText(s,x,y);X.restore()}
+function line(x1,y1,x2,y2,col=C.ink,w=3,dash){X.save();X.strokeStyle=col;X.lineWidth=w;X.lineCap='round';if(dash)X.setLineDash(dash);X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke();X.restore()}
+function arrow(x1,y1,x2,y2,col=C.ink,w=4,hd=14){line(x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1);X.save();X.fillStyle=col;X.beginPath();X.moveTo(x2,y2);X.lineTo(x2-hd*Math.cos(a-.45),y2-hd*Math.sin(a-.45));X.lineTo(x2-hd*Math.cos(a+.45),y2-hd*Math.sin(a+.45));X.closePath();X.fill();X.restore()}
+function dot(x,y,r=6,col=C.ink){X.fillStyle=col;X.beginPath();X.arc(x,y,r,0,7);X.fill()}
+// grafiko ašys: grąžina X(t), Y(v)
+function chart(o){const {x,y,w,h,t0,t1,v0,v1,ts,vs,tn,vn}=o;
+ const M=t=>x+(t-t0)/(t1-t0)*w, N=v=>y+h-(v-v0)/(v1-v0)*h;
+ X.fillStyle='#FFFFFF';X.fillRect(x,y,w,h);
+ for(let t=Math.ceil(t0/ts)*ts;t<=t1+1e-9;t+=ts){line(M(t),y,M(t),y+h,C.grid,1.5);if(Math.abs(t)>1e-9||v0>=0)txt(fmt(t,0),M(t),N(Math.max(v0,0))+24,{al:'center',size:17,w:400,col:C.soft})}
+ for(let v=Math.ceil(v0/vs)*vs;v<=v1+1e-9;v+=vs){line(x,N(v),x+w,N(v),C.grid,1.5);if(Math.abs(v)>1e-9||t0>=0)txt(fmt(v,0),M(Math.max(t0,0))-10,N(v)+6,{al:'right',size:17,w:400,col:C.soft})}
+ const ty=N(Math.max(v0,0)),vx=M(Math.max(t0,0));
+ arrow(x-6,ty,x+w+22,ty,C.ink,2.5,12);arrow(vx,y+h+6,vx,y-22,C.ink,2.5,12);
+ txt(tn,x+w+18,ty-12,{al:'right',size:19});txt(vn,vx+12,y-8,{size:19});
+ return [M,N]}
+
+// ---------- simuliacijos ----------
+let X; // dabartinis kontekstas
+const sims=[
+{id:'lasai',title:'Kuris vežimėlis juda tolygiai?',h:390,dur:6,
+ lead:'Iš indo kas 1 s nukrinta lašas. Lašai rodo, kur vežimėlis buvo kas sekundę.',
+ note:'<b>1 vežimėlis:</b> atstumai tarp lašų vienodi – per vienodus laiko tarpus vienodi poslinkiai, greitis pastovus. <b>2 vežimėlis:</b> atstumai didėja – greitis didėja.',
+ draw(t){const p1=s=>110+130*s, p2=s=>110+780*(s/6)**2;
+  for(const [y,f,n] of [[165,p1,'1'],[345,p2,'2']]){X.fillStyle=C.table;rr(60,y,900,14,4);X.fill();
+   txt(n,30,y-20,{size:40,col:C.b,f:"'Rubik',Arial,sans-serif"});
+   for(let k=0;k<=Math.floor(t+1e-6);k++){X.fillStyle=C.o;X.beginPath();X.ellipse(f(k),y+1,11,6,0,0,7);X.fill();if(n=='1')txt(k+' s',f(k),y+40,{al:'center',size:16,w:400,col:C.soft})}
+   cart(f(t),y)}
+  txt('t = '+fmt(t)+' s',960,40,{al:'right',size:26,f:"'Rubik',Arial,sans-serif"})}},
+{id:'automobilis',title:'Automobilis tiesiu keliu',h:300,dur:8,
+ lead:'Taškai O, A, B, C, D – kas 4 m. Pažiūrėk, per kiek laiko automobilis nuvažiuoja kiekvieną ruožą.',
+ params:[{k:'v',l:'Greitis v',min:1,max:4,step:.5,val:2,u:'m/s'}],
+ note:'Per vienodus laiko tarpus automobilis nuvažiuoja vienodus kelius: judėjimas <b>tolygus</b>. Greitis v = s / t.',
+ durOf:p=>16/p.v,
+ draw(t,p){const xs=[0,4,8,12,16].map(m=>100+50*m), x=100+50*p.v*t;
+  X.fillStyle='#E4E7E1';X.fillRect(40,185,920,30);line(40,200,960,200,'#FFFFFF',3,[22,16]);
+  xs.forEach((px,i)=>{line(px,180,px,224,C.ink,4);txt('OABCD'[i],px,256,{al:'center',size:26,f:"'Rubik',Arial,sans-serif"});
+   const tk=4*i/p.v; if(t>=tk-1e-6)txt('t = '+fmt(tk)+' s',px,60,{al:'center',size:19,col:C.o});
+   if(i<4)txt('4 m',(px+xs[i+1])/2,256,{al:'center',size:19,col:C.b})});
+  car(x,186,1);
+  txt('t = '+fmt(t)+' s     s = '+fmt(p.v*t)+' m',960,290,{al:'right',size:20,w:400,col:C.soft})}},
+{id:'lygtis',title:'Judėjimo lygtis x = x₀ + vₓt',h:290,dur:5,
+ lead:'Sraigė šliaužia Ox ašimi. Atskaitos kūnas – žemuogė ties 0. Pakeisk pradinę koordinatę ir greitį.',
+ params:[{k:'x0',l:'x₀',min:-5,max:10,step:1,val:5,u:'cm'},{k:'v',l:'vₓ',min:-3,max:3,step:.5,val:2,u:'cm/s'}],
+ note:'Jei sraigė šliaužia <b>prieš Ox ašies kryptį</b>, vₓ &lt; 0 ir koordinatė mažėja.',
+ draw(t,p){const M=c=>60+(c+10)*(880/30), x=p.x0+p.v*t, y=170;
+  arrow(40,y,968,y,C.ink,4,16);txt('x, cm',960,y+46,{al:'right',size:18,col:C.soft});
+  for(let c=-10;c<=20;c++){line(M(c),y-(c%5?6:11),M(c),y+(c%5?6:11),C.ink,c%5?2:3);if(c%5==0)txt(c,M(c),y+34,{al:'center',size:18,w:400})}
+  X.save();X.translate(M(0),y-4);X.fillStyle=C.red;X.beginPath();X.moveTo(0,-2);X.quadraticCurveTo(-20,-12,-15,-32);X.quadraticCurveTo(-8,-44,0,-38);X.quadraticCurveTo(8,-44,15,-32);X.quadraticCurveTo(20,-12,0,-2);X.fill();X.fillStyle='#3F8F4A';X.fillRect(-10,-46,20,7);X.restore();
+  line(M(p.x0),70,M(p.x0),y,C.b,2.5,[8,7]);txt('x₀',M(p.x0),62,{al:'center',size:20,col:C.b});
+  if(Math.abs(x-p.x0)>.3)arrow(M(p.x0),96,M(x),96,C.o,5,16);
+  const xc=Math.max(-10,Math.min(20,x));snail(M(xc),y-6,p.v,.75);
+  txt('x = '+fmt(p.x0,0)+' + ('+fmt(p.v)+')·'+fmt(t)+' = '+fmt(x)+' cm',40,40,{size:26,f:"'Rubik',Arial,sans-serif"});
+  txt('t = '+fmt(t)+' s',960,40,{al:'right',size:22,col:C.soft})}},
+{id:'greicio-grafikas',title:'Greičio grafikas',h:580,dur:10,
+ lead:'Viršuje važiuoja automobilis, apačioje brėžiamas jo greičio grafikas. Plotas po grafiku – poslinkis.',
+ params:[{k:'v',l:'vₓ',min:-20,max:20,step:1,val:20,u:'m/s'}],
+ note:'Tolygaus judėjimo greičio grafikas – <b>tiesė, lygiagreti laiko ašiai</b>. Jei vₓ &lt; 0, grafikas po laiko ašimi. Stačiakampio plotas = <b>sₓ = vₓt</b>.',
+ draw(t,p){const s=p.v*t, rx=v=>500+v*2.1; // kelias −200..200 m
+  X.fillStyle='#E4E7E1';X.fillRect(40,96,920,30);line(40,111,960,111,'#FFFFFF',3,[22,16]);
+  arrow(60,150,950,150,C.ink,2.5,12);txt('x',950,176,{al:'right',size:18,col:C.soft});line(500,140,500,160,C.ink,3);txt('0',500,180,{al:'center',size:16,w:400});
+  car(rx(s)+(p.v<0?0:0),98,p.v||1,.7);
+  const [M,N]=chart({x:110,y:230,w:800,h:300,t0:0,t1:10,v0:-25,v1:25,ts:1,vs:5,tn:'t, s',vn:'vₓ, m/s'});
+  X.fillStyle='rgba(36,112,58,.25)';X.fillRect(M(0),Math.min(N(p.v),N(0)),M(t)-M(0),Math.abs(N(p.v)-N(0)));
+  line(M(0),N(p.v),M(10),N(p.v),'#9DB8E0',4,[10,8]);line(M(0),N(p.v),M(t),N(p.v),C.b,6);dot(M(t),N(p.v),7,C.b);
+  txt('sₓ = vₓt = '+fmt(p.v,0)+' · '+fmt(t)+' = '+fmt(s)+' m',110,40,{size:26,f:"'Rubik',Arial,sans-serif"});
+  txt('t = '+fmt(t)+' s',960,40,{al:'right',size:22,col:C.soft})}},
+{id:'judejimo-grafikas',title:'Judėjimo grafikas',h:600,dur:10,
+ lead:'Policijos postas – atskaitos kūnas (x = 0). Kas sekundę pažymima automobilio koordinatė.',
+ params:[{k:'x0',l:'x₀',min:-50,max:150,step:10,val:40,u:'m'},{k:'v',l:'vₓ',min:-20,max:20,step:1,val:20,u:'m/s'}],
+ note:'Tolygaus judėjimo grafikas – <b>tiesė</b>. Kuo ji statesnė, tuo greitis didesnis. Kylanti tiesė – juda Ox kryptimi, besileidžianti – prieš.',
+ draw(t,p){const x=p.x0+p.v*t, R=v=>60+(v+100)*(880/400);
+  X.fillStyle='#E4E7E1';X.fillRect(40,86,920,30);line(40,101,960,101,'#FFFFFF',3,[22,16]);
+  arrow(50,140,958,140,C.ink,2.5,12);for(let v=-100;v<=300;v+=50){line(R(v),132,R(v),148,C.ink,2);txt(v,R(v),166,{al:'center',size:15,w:400,col:C.soft})}
+  X.fillStyle=C.b;rr(R(0)-14,40,28,40,4);X.fill();txt('P',R(0),68,{al:'center',size:20,col:'#fff'});
+  const xc=Math.max(-100,Math.min(300,x));car(R(xc),88,p.v||1,.6);
+  const [M,N]=chart({x:110,y:230,w:800,h:320,t0:0,t1:10,v0:-100,v1:300,ts:1,vs:50,tn:'t, s',vn:'x, m'});
+  X.save();X.beginPath();X.rect(110,230,800,320);X.clip();
+  line(M(0),N(p.x0),M(10),N(p.x0+p.v*10),'#9DB8E0',3,[10,8]);line(M(0),N(p.x0),M(t),N(x),C.b,6);
+  for(let k=0;k<=Math.floor(t+1e-6);k++)dot(M(k),N(p.x0+p.v*k),6,C.b);dot(M(t),N(x),8,C.o);X.restore();
+  txt('x = '+fmt(p.x0,0)+' + ('+fmt(p.v,0)+')·'+fmt(t)+' = '+fmt(x)+' m',110,40,{size:26,f:"'Rubik',Arial,sans-serif"});
+  txt('t = '+fmt(t)+' s',960,40,{al:'right',size:22,col:C.soft})}},
+{id:'susitikimas',title:'Kada ir kur susitiks?',h:600,dur:8,
+ lead:'Automobilis (1) važiuoja Ox kryptimi, autobusas (2) – priešinga. Grafikų sankirta rodo susitikimo laiką ir vietą.',
+ params:[{k:'v1',l:'v₁',min:5,max:20,step:1,val:10,u:'m/s'},{k:'x2',l:'x₀₂',min:60,max:160,step:10,val:120,u:'m'},{k:'v2',l:'v₂',min:-30,max:-5,step:1,val:-20,u:'m/s'}],
+ note:'Susitikimo momentu koordinatės lygios: <b>x₁ = x₂</b>. Iš čia randamas laikas, o įrašius jį į lygtį – vieta.',
+ draw(t,p){const x1=p.v1*t,x2=p.x2+p.v2*t,R=v=>80+(v+40)*(840/200),tm=p.x2/(p.v1-p.v2),xm=p.v1*tm;
+  X.fillStyle='#E4E7E1';X.fillRect(40,86,920,30);line(40,101,960,101,'#FFFFFF',3,[22,16]);
+  arrow(50,140,958,140,C.ink,2.5,12);for(let v=-40;v<=160;v+=20){line(R(v),132,R(v),148,C.ink,2);txt(v,R(v),166,{al:'center',size:15,w:400,col:C.soft})}
+  const cl=v=>Math.max(-40,Math.min(160,v));
+  bus(R(cl(x2)),88,-1,.45);car(R(cl(x1)),88,1,.55,C.b);
+  txt('1',R(cl(x1)),38,{al:'center',size:24,col:C.b});txt('2',R(cl(x2)),38,{al:'center',size:24,col:C.o});
+  const [M,N]=chart({x:110,y:230,w:800,h:320,t0:0,t1:8,v0:-40,v1:160,ts:1,vs:20,tn:'t, s',vn:'x, m'});
+  X.save();X.beginPath();X.rect(110,230,800,320);X.clip();
+  line(M(0),N(0),M(t),N(x1),C.b,6);line(M(0),N(p.x2),M(t),N(x2),C.o,6);
+  if(t>=tm&&tm<=8){line(M(tm),N(xm),M(tm),N(Math.max(0,-40)),C.g,3,[8,7]);line(M(0),N(xm),M(tm),N(xm),C.g,3,[8,7]);dot(M(tm),N(xm),11,C.g)}
+  X.restore();
+  txt(t>=tm&&tm<=8?'Susitiko: t = '+fmt(tm)+' s, x = '+fmt(xm)+' m':'x₁ = '+fmt(p.v1,0)+'t    x₂ = '+fmt(p.x2,0)+' − '+fmt(-p.v2,0)+'t',110,40,{size:26,f:"'Rubik',Arial,sans-serif",col:t>=tm&&tm<=8?C.g:C.ink});
+  txt('t = '+fmt(t)+' s',960,40,{al:'right',size:22,col:C.soft})}},
+{id:'trajektorija',title:'Judėjimo grafikas – ne trajektorija',h:380,dur:5,
+ lead:'Rutulys tolygiai rieda horizontaliu stalu. Kairėje – jo trajektorija, dešinėje – judėjimo grafikas.',
+ note:'Trajektorija – <b>horizontali</b> linija, kuria rieda rutulys. Judėjimo grafikas – <b>pasvirusi tiesė</b>: jis rodo, kaip koordinatė kinta laikui bėgant.',
+ draw(t){const v=.8,x=v*t,B=m=>60+m*95;
+  txt('Trajektorija',240,44,{al:'center',size:24,f:"'Rubik',Arial,sans-serif"});
+  X.fillStyle='#7A5230';rr(30,250,440,18,6);X.fill();X.fillRect(60,268,18,90);X.fillRect(422,268,18,90);
+  line(B(0),222,B(x),222,C.b,4,[12,9]);dot(B(x),222,26,C.o);
+  const [M,N]=chart({x:570,y:80,w:370,h:240,t0:0,t1:5,v0:0,v1:4,ts:1,vs:1,tn:'t, s',vn:'x, m'});
+  txt('Judėjimo grafikas',755,44,{al:'center',size:24,f:"'Rubik',Arial,sans-serif"});
+  line(M(0),N(0),M(t),N(x),C.g,6);dot(M(t),N(x),7,C.o)}}
+];
+
+// ---------- valdymas ----------
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=sims.map((s,i)=>`<a href="#${s.id}">${i+1}. ${s.title}</a>`).join('');
+main.innerHTML=sims.map((s,i)=>`<section class="sim" id="${s.id}">
+<h2>${i+1}. ${s.title}</h2><p class="lead">${s.lead}</p>
+<div class="stage"><canvas aria-label="${s.title} – animacija"></canvas></div>
+<div class="ctrl"><button type="button" data-a="play">Paleisti</button><button type="button" class="ghost" data-a="reset">Iš naujo</button>
+${(s.params||[]).map(q=>`<label>${q.l}<input type="range" id="${s.id}-${q.k}" min="${q.min}" max="${q.max}" step="${q.step}" value="${q.val}"><output>${fmt(q.val,q.step<1?1:0)} ${q.u}</output></label>`).join('')}
+<button type="button" class="ghost" data-a="full">Per visą ekraną</button></div>
+<p class="note">${s.note}</p></section>`).join('');
+
+const st=sims.map((s,i)=>{const el=main.children[i],cv=el.querySelector('canvas');
+ const o={s,el,cv,ctx:cv.getContext('2d'),t:0,play:false,p:{},btn:el.querySelector('[data-a=play]')};
+ (s.params||[]).forEach(q=>{const inp=el.querySelector('#'+s.id+'-'+q.k),out=inp.nextElementSibling;o.p[q.k]=+inp.value;
+  inp.addEventListener('input',()=>{o.p[q.k]=+inp.value;out.textContent=fmt(+inp.value,q.step<1?1:0)+' '+q.u;o.t=0;render(o)})});
+ el.querySelector('[data-a=play]').addEventListener('click',()=>{if(!o.play&&o.t>=dur(o)-1e-6)o.t=0;o.play=!o.play;ui(o);kick()});
+ el.querySelector('[data-a=reset]').addEventListener('click',()=>{o.t=0;o.play=false;ui(o);render(o)});
+ el.querySelector('[data-a=full]').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.()}catch(e){}});
+ return o});
+const dur=o=>o.s.durOf?o.s.durOf(o.p):o.s.dur;
+const ui=o=>{o.btn.textContent=o.play?'Pauzė':(o.t>0&&o.t<dur(o)?'Tęsti':'Paleisti')};
+function size(o){const w=o.cv.clientWidth||1000,r=window.devicePixelRatio||1;o.cv.style.height=(w*o.s.h/1000)+'px';o.cv.width=Math.round(w*r);o.cv.height=Math.round(w*o.s.h/1000*r);o.k=w*r/1000}
+function render(o){X=o.ctx;X.setTransform(o.k,0,0,o.k,0,0);X.clearRect(0,0,1000,o.s.h);X.fillStyle='#FBFCF8';X.fillRect(0,0,1000,o.s.h);o.s.draw(Math.min(o.t,dur(o)),o.p)}
+let last=0,running=false;
+function frame(ts){const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;let any=false;
+ for(const o of st)if(o.play){o.t+=dt;if(o.t>=dur(o)){o.t=dur(o);o.play=false;ui(o)}render(o);any=any||o.play}
+ if(any)requestAnimationFrame(frame);else{running=false;last=0}}
+function kick(){if(!running){running=true;last=0;requestAnimationFrame(frame)}}
+const ro=new ResizeObserver(()=>st.forEach(o=>{size(o);render(o)}));st.forEach(o=>ro.observe(o.cv));
+document.fonts?.ready.then(()=>st.forEach(render));
+}
+</script>
+</body>
+</html>
