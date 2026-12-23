@@ -2264,7 +2264,7 @@ function sbGame(){
 }
 function ksGame(){
   setC('9');
-  app.innerHTML=`<section class="band"><button class="back" data-go="k9">← 9 klasė</button><h2 style="margin:14px 0 4px">Komiksas: Atskaitos sistema</h2><p style="margin:0 0 12px">Kodėl svarbu žinoti, nuo ko matuojame? Skaityk 5 puslapius iš eilės.</p>${[1,2,3,4,5].map(i=>`<figure style="margin:0 0 16px"><img src="komiksas/${i}.jpg" alt="Komiksas „Atskaitos sistema“, ${i} puslapis" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px;border:2px solid #cddcfb"><figcaption style="text-align:center;font-size:13px;opacity:.7;margin-top:4px">${i} / 5</figcaption></figure>`).join('')}</section>`;
+  app.innerHTML=`<section class="band"><button class="back" data-go="k9">← 9 klasė</button><h2 style="margin:14px 0 4px">Komiksas: Atskaitos sistema</h2><p style="margin:0 0 12px">Kodėl svarbu žinoti, nuo ko matuojame? Skaityk 5 puslapius iš eilės.</p>${[1,2,3,4,5].map(i=>`<figure style="margin:0 0 16px"><img src="komiksas/${i}.jpg" onerror="this.onerror=null;this.src='${i}.jpg'" alt="Komiksas „Atskaitos sistema“, ${i} puslapis" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px;border:2px solid #cddcfb"><figcaption style="text-align:center;font-size:13px;opacity:.7;margin-top:4px">${i} / 5</figcaption></figure>`).join('')}</section>`;
 }
 function fdGame(){
   setC();
